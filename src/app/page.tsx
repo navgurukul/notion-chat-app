@@ -348,7 +348,9 @@ export default function ChatPage() {
   const [syncMode, setSyncMode] = useState<"incremental" | "full" | null>(null);
   const [syncStatus, setSyncStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const stickToBottomRef = useRef(true);
+  const prevMessageCountRef = useRef(0);
   const lastMessageContent = messages[messages.length - 1]?.content;
   const botMessageIndexRef = useRef<number | null>(null);
   const pendingBotMessageIndexRef = useRef<number | null>(null);
@@ -594,8 +596,23 @@ export default function ChatPage() {
     loadSessionMessages();
   }, [activeSessionId, chatsReady]);
 
+  const handleMessagesScroll = () => {
+    const container = messagesContainerRef.current;
+    if (!container) return;
+    const distanceFromBottom = container.scrollHeight - container.scrollTop - container.clientHeight;
+    stickToBottomRef.current = distanceFromBottom < 120;
+  };
+
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const container = messagesContainerRef.current;
+    if (!container) return;
+    // A new message (sent, received or a chat switch) always jumps to the bottom.
+    // While a reply streams, only follow it if the user hasn't scrolled up to read.
+    const messageCountChanged = messages.length !== prevMessageCountRef.current;
+    prevMessageCountRef.current = messages.length;
+    if (!messageCountChanged && !stickToBottomRef.current) return;
+    stickToBottomRef.current = true;
+    container.scrollTop = container.scrollHeight;
   }, [messages.length, lastMessageContent]);
 
   const refreshChatSessions = async () => {
@@ -1179,7 +1196,7 @@ const createNewChat = async () => {
             onClick={() => setShowFullSyncConfirm(false)}
             role="presentation"
           />
-          <div className="bg-[#1a1a1a] border border-white/10 p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200">
+          <div className="bg-[#1a1a1a] border border-white/10 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex items-center gap-3 text-amber-400 mb-4">
               <AlertTriangle className="w-6 h-6" />
               <h3 className="text-xl font-bold">Full rebuild?</h3>
@@ -1215,7 +1232,7 @@ const createNewChat = async () => {
             onClick={() => setChatPendingDelete(null)}
             role="presentation"
           />
-          <div className="bg-[#1a1a1a] border border-white/10 p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200">
+          <div className="bg-[#1a1a1a] border border-white/10 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex justify-between items-start mb-4">
               <div className="p-3 rounded-full bg-red-500/20 text-red-500">
                 <Trash2 className="w-6 h-6" />
@@ -1263,7 +1280,7 @@ const createNewChat = async () => {
       {showLogoutConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowLogoutConfirm(false)} />
-          <div className="bg-[#1a1a1a] border border-white/10 p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200">
+          <div className="bg-[#1a1a1a] border border-white/10 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200">
             <div className="flex justify-between items-start mb-4">
               <div className="p-3 rounded-full bg-red-500/20 text-red-500">
                 <AlertTriangle className="w-6 h-6" />
@@ -1306,7 +1323,7 @@ const createNewChat = async () => {
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="p-1.5 rounded-lg text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/10 transition-colors"
               title="Close sidebar"
               aria-label="Close sidebar"
             >
@@ -1424,7 +1441,7 @@ const createNewChat = async () => {
                   type="button"
                   onClick={(e) => requestDeleteChat(chat, e)}
                   disabled={isLoadingChats || isLoading}
-                  className="shrink-0 p-2 mr-1 rounded-md text-white/30 hover:text-red-400 hover:bg-red-500/10 opacity-70 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-all disabled:opacity-40"
+                  className="shrink-0 p-2.5 md:p-2 mr-1 rounded-md text-white/30 hover:text-red-400 hover:bg-red-500/10 opacity-70 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-all disabled:opacity-40"
                   title="Delete chat"
                   aria-label={`Delete ${chat.title || "chat"}`}
                 >
@@ -1471,7 +1488,7 @@ const createNewChat = async () => {
       {/* Main Chat Area */}
       <main className="flex-1 flex flex-col relative text-white min-w-0">
         {/* Header — toggle open button shown here only when sidebar is closed */}
-        <header className="h-16 border-b border-white/10 flex items-center gap-3 px-4 bg-[#0a0a0a]/50 backdrop-blur-md z-10">
+        <header className="h-16 border-b border-white/10 flex items-center gap-2 px-3 sm:gap-3 sm:px-4 bg-[#0a0a0a]/50 backdrop-blur-md z-10">
           {!sidebarOpen && (
             <button
               type="button"
@@ -1483,25 +1500,25 @@ const createNewChat = async () => {
               <PanelLeftOpen className="w-5 h-5" />
             </button>
           )}
-          <h2 className="text-lg font-medium">Chat Assistant</h2>
+          <h2 className="min-w-0 flex-1 truncate text-lg font-medium">Chat Assistant</h2>
           {!sidebarOpen && (
             <button
               type="button"
               onClick={createNewChat}
               disabled={isLoadingChats || isLoading}
-              className={`${activeSessionId && messages.length > 0 ? "" : "ml-auto "}inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50`}
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-white/5 px-2.5 sm:px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50`}
               title="New Chat"
               aria-label="New Chat"
             >
               <Plus className="h-4 w-4" />
-              <span>New Chat</span>
+              <span className="hidden sm:inline">New Chat</span>
             </button>
           )}
           {activeSessionId && messages.length > 0 && (
             <button
               type="button"
               onClick={() => setShareSessionId(activeSessionId)}
-              className="ml-auto inline-flex items-center gap-2 rounded-lg border border-white/10 bg-transparent px-3 py-2 text-sm font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-white/10 bg-transparent px-2.5 sm:px-3 py-2 text-sm font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white"
               title="Share chat"
               aria-label="Share chat"
             >
@@ -1512,7 +1529,7 @@ const createNewChat = async () => {
           <button
             type="button"
             onClick={toggleTheme}
-            className={`${activeSessionId && messages.length > 0 ? "" : "ml-auto "}p-2 rounded-lg text-white/50 hover:text-white hover:bg-white/10 transition-colors shrink-0 theme-toggle`}
+            className={`p-2 rounded-lg text-white/50 hover:text-white hover:bg-white/10 transition-colors shrink-0 theme-toggle`}
             title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
           >
@@ -1521,7 +1538,11 @@ const createNewChat = async () => {
         </header>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6 md:space-y-8 scroll-smooth antialiased">
+        <div
+          ref={messagesContainerRef}
+          onScroll={handleMessagesScroll}
+          className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6 md:space-y-8 antialiased"
+        >
           {!chatsReady || isLoadingChats ? (
             <div className="h-full flex flex-col items-center justify-center text-center">
               <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
@@ -1647,14 +1668,14 @@ const createNewChat = async () => {
                             <button
                               type="button"
                               onClick={() => handleCopy(msg.id || `user-${idx}`, msg.content)}
-                              className="p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
+                              className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
                             >
                               {copiedMessageId === (msg.id || `user-${idx}`) ? (
                                 <Check className="w-3.5 h-3.5 text-emerald-400" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
-                              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                                 {copiedMessageId === (msg.id || `user-${idx}`) ? "Copied!" : "Copy query"}
                               </span>
                             </button>
@@ -1667,10 +1688,10 @@ const createNewChat = async () => {
                                   setEditingMessageId(msg.id || `user-${idx}`);
                                   setEditingText(msg.content);
                                 }}
-                                className="p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
+                                className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
-                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                                   Edit query
                                 </span>
                               </button>
@@ -1688,14 +1709,14 @@ const createNewChat = async () => {
                       <button
                         type="button"
                         onClick={() => handleCopy(msg.id || `bot-${idx}`, msg.content)}
-                        className="p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
+                        className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
                       >
                         {copiedMessageId === (msg.id || `bot-${idx}`) ? (
                           <Check className="w-3.5 h-3.5 text-emerald-400" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
-                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                           {copiedMessageId === (msg.id || `bot-${idx}`) ? "Copied!" : "Copy response"}
                         </span>
                       </button>
@@ -1704,14 +1725,14 @@ const createNewChat = async () => {
                       <button
                         type="button"
                         onClick={() => handleFeedback(msg, msg.feedback === "good" ? null : "good", idx)}
-                        className={`p-1.5 rounded-lg transition-colors relative group ${
+                        className={`p-2.5 sm:p-1.5 rounded-lg transition-colors relative group ${
                           msg.feedback === "good"
                             ? "text-emerald-400 bg-emerald-500/10"
                             : "text-white/45 hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <ThumbsUp className="w-3.5 h-3.5" />
-                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                           Good response
                         </span>
                       </button>
@@ -1720,14 +1741,14 @@ const createNewChat = async () => {
                       <button
                         type="button"
                         onClick={() => handleFeedback(msg, msg.feedback === "bad" ? null : "bad", idx)}
-                        className={`p-1.5 rounded-lg transition-colors relative group ${
+                        className={`p-2.5 sm:p-1.5 rounded-lg transition-colors relative group ${
                           msg.feedback === "bad"
                             ? "text-rose-400 bg-rose-500/10"
                             : "text-white/45 hover:text-white hover:bg-white/10"
                         }`}
                       >
                         <ThumbsDown className="w-3.5 h-3.5" />
-                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                           Bad response
                         </span>
                       </button>
@@ -1737,10 +1758,10 @@ const createNewChat = async () => {
                         <button
                           type="button"
                           onClick={() => handleRegenerate(idx)}
-                          className="p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
+                          className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
-                          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                             Regenerate response
                           </span>
                         </button>
@@ -1765,7 +1786,6 @@ const createNewChat = async () => {
               </div>
             </div>
           )}
-          <div ref={messagesEndRef} />
         </div>
 
         {/* Input Area */}

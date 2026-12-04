@@ -152,15 +152,17 @@ body {
   white-space: pre-wrap;
 }
 
+/* Columns shrink only down to their longest word; wider tables scroll
+   inside the overflow-x-auto wrapper instead of squashing columns. */
 .chat-answer table {
-  max-width: 100%;
-  table-layout: fixed;
+  table-layout: auto;
 }
 
 .chat-answer th,
-.chat-answer td {
-  overflow-wrap: anywhere;
-  word-break: break-word;
+.chat-answer td,
+.chat-answer :is(th, td) :where(p, a, strong, em, code) {
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 /* Keep long URLs, IDs, and generated config values inside the chat bubble. */
