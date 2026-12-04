@@ -8,6 +8,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { hasKnowledgeBaseAccess } from "@/lib/shared/access";
 import ChatShareDialog from "@/components/ChatShareDialog";
+import Modal from "@/components/Modal";
 import {
   extractFinalAnswer,
   stripInternalReasoning,
@@ -274,7 +275,7 @@ const ChatInputForm = memo(function ChatInputForm({
         disabled={!activeSessionId || isLoadingChats}
         placeholder={isListening ? "Listening… speak now" : activeSessionId ? "Ask anything..." : "Creating chat..."}
         rows={1}
-        className="w-full min-h-[54px] max-h-40 resize-none overflow-hidden bg-transparent py-4 pl-4 pr-24 text-base text-white placeholder:text-white/30 focus:outline-none"
+        className="w-full min-h-[54px] max-h-40 resize-none overflow-hidden bg-transparent py-4 pl-4 pr-24 text-base text-white placeholder:text-white/50 focus:outline-none"
       />
       {!isLoading && (
         <button
@@ -300,7 +301,7 @@ const ChatInputForm = memo(function ChatInputForm({
           title={stopConfirmState === "confirm" ? "Click again to confirm" : "Stop generating"}
         >
           {stopConfirmState === "confirm" ? (
-            <span className="text-[10px] font-bold tracking-wider uppercase">Click again</span>
+            <span className="text-xs font-bold tracking-wider uppercase">Click again</span>
           ) : (
             <Square className="w-5 h-5 fill-current" />
           )}
@@ -1209,125 +1210,120 @@ const createNewChat = async () => {
 
       {/* Full sync confirmation */}
       {showFullSyncConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setShowFullSyncConfirm(false)}
-            role="presentation"
-          />
-          <div className="bg-[#1a1a1a] border border-white/10 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="flex items-center gap-3 text-amber-400 mb-4">
-              <AlertTriangle className="w-6 h-6" />
-              <h3 className="text-xl font-bold">Full rebuild?</h3>
-            </div>
-            <p className="text-white/60 text-sm mb-8 leading-relaxed">
-              This re-syncs every Notion page from Notion and rebuilds embeddings.
-              It can take many hours. For routine updates use{" "}
-              <span className="text-white/80">Sync changes</span> (also embeds when enabled in server .env).
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowFullSyncConfirm(false)}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium transition-colors"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleFullSync}
-                className="flex-1 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-medium transition-colors"
-              >
-                Rebuild all
-              </button>
-            </div>
+        <Modal onClose={() => setShowFullSyncConfirm(false)} labelledBy="full-sync-title" describedBy="full-sync-desc">
+          <div className="flex items-center gap-3 text-amber-400 mb-4">
+            <AlertTriangle className="w-6 h-6" aria-hidden="true" />
+            <h3 id="full-sync-title" className="text-xl font-bold">Full rebuild?</h3>
           </div>
-        </div>
+          <p id="full-sync-desc" className="text-white/60 text-sm mb-8 leading-relaxed">
+            This re-syncs every Notion page from Notion and rebuilds embeddings.
+            It can take many hours. For routine updates use{" "}
+            <span className="text-white/80">Sync Notion</span> (also embeds when enabled in server .env).
+          </p>
+          <div className="flex gap-3">
+            <button
+              type="button"
+              data-autofocus
+              onClick={() => setShowFullSyncConfirm(false)}
+              className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium transition-colors"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleFullSync}
+              className="flex-1 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-medium transition-colors"
+            >
+              Rebuild all
+            </button>
+          </div>
+        </Modal>
       )}
 
       {/* Delete chat confirmation */}
       {chatPendingDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setChatPendingDelete(null)}
-            role="presentation"
-          />
-          <div className="bg-[#1a1a1a] border border-white/10 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="flex justify-between items-start mb-4">
-              <div className="p-3 rounded-full bg-red-500/20 text-red-500">
-                <Trash2 className="w-6 h-6" />
-              </div>
-              <button
-                type="button"
-                onClick={() => setChatPendingDelete(null)}
-                className="text-white/40 hover:text-white transition-colors"
-                aria-label="Close"
-              >
-                <X className="w-5 h-5" />
-              </button>
+        <Modal onClose={() => setChatPendingDelete(null)} labelledBy="delete-chat-title" describedBy="delete-chat-desc">
+          <div className="flex justify-between items-start mb-4">
+            <div className="p-3 rounded-full bg-red-500/20 text-red-500">
+              <Trash2 className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h3 className="text-xl font-bold mb-2">Delete this chat?</h3>
-            <p className="text-white/60 text-sm mb-2 leading-relaxed">
-              <span className="text-white/90 font-medium">
-                {chatPendingDelete.title || "New Chat"}
-              </span>{" "}
-              and all its messages will be permanently removed.
-            </p>
-            <p className="text-white/40 text-xs mb-6">This cannot be undone.</p>
-            <div className="flex gap-3">
-              <button
-                type="button"
-                onClick={() => setChatPendingDelete(null)}
-                disabled={isLoadingChats}
-                className="flex-1 py-3 px-4 rounded-xl border border-white/10 hover:bg-white/5 transition-colors font-medium disabled:opacity-50"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={confirmDeleteChat}
-                disabled={isLoadingChats}
-                className="flex-1 py-3 px-4 rounded-xl bg-red-500 hover:bg-red-600 transition-all font-medium active:scale-[0.98] disabled:opacity-50"
-              >
-                Delete
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setChatPendingDelete(null)}
+              className="p-1 rounded-lg text-white/50 hover:text-white transition-colors"
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-        </div>
+          <h3 id="delete-chat-title" className="text-xl font-bold mb-2">Delete this chat?</h3>
+          <p id="delete-chat-desc" className="text-white/60 text-sm mb-2 leading-relaxed">
+            <span className="text-white/90 font-medium">
+              {chatPendingDelete.title || "New Chat"}
+            </span>{" "}
+            and all its messages will be permanently removed.
+          </p>
+          <p className="text-white/55 text-xs mb-6">This cannot be undone.</p>
+          <div className="flex gap-3">
+            <button
+              type="button"
+              data-autofocus
+              onClick={() => setChatPendingDelete(null)}
+              disabled={isLoadingChats}
+              className="flex-1 py-3 px-4 rounded-xl border border-white/10 hover:bg-white/5 transition-colors font-medium disabled:opacity-50"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={confirmDeleteChat}
+              disabled={isLoadingChats}
+              className="flex-1 py-3 px-4 rounded-xl bg-red-500 hover:bg-red-600 transition-all font-medium active:scale-[0.98] disabled:opacity-50"
+            >
+              Delete
+            </button>
+          </div>
+        </Modal>
       )}
 
-      {/* Logout Confirmation Modal */}
+      {/* Logout confirmation */}
       {showLogoutConfirm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setShowLogoutConfirm(false)} />
-          <div className="bg-[#1a1a1a] border border-white/10 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200">
-            <div className="flex justify-between items-start mb-4">
-              <div className="p-3 rounded-full bg-red-500/20 text-red-500">
-                <AlertTriangle className="w-6 h-6" />
-              </div>
-              <button onClick={() => setShowLogoutConfirm(false)} className="text-white/40 hover:text-white transition-colors">
-                <X className="w-5 h-5" />
-              </button>
+        <Modal onClose={() => setShowLogoutConfirm(false)} labelledBy="logout-title" describedBy="logout-desc">
+          <div className="flex justify-between items-start mb-4">
+            <div className="p-3 rounded-full bg-red-500/20 text-red-500">
+              <AlertTriangle className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h3 className="text-xl font-bold mb-2">Sign out?</h3>
-            <p className="text-white/60 text-sm mb-6 leading-relaxed">
-              You&apos;ll be signed out. Your chats are saved and will be here when you sign back in.
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setShowLogoutConfirm(false)}
-                className="flex-1 py-3 px-4 rounded-xl border border-white/10 hover:bg-white/5 transition-colors font-medium"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleLogout}
-                className="flex-1 py-3 px-4 rounded-xl bg-red-500 hover:bg-red-600 transition-all font-medium active:scale-[0.98]"
-              >
-                Sign Out
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setShowLogoutConfirm(false)}
+              className="p-1 rounded-lg text-white/50 hover:text-white transition-colors"
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
-        </div>
+          <h3 id="logout-title" className="text-xl font-bold mb-2">Sign out?</h3>
+          <p id="logout-desc" className="text-white/60 text-sm mb-6 leading-relaxed">
+            You&apos;ll be signed out. Your chats are saved and will be here when you sign back in.
+          </p>
+          <div className="flex gap-3">
+            <button
+              type="button"
+              data-autofocus
+              onClick={() => setShowLogoutConfirm(false)}
+              className="flex-1 py-3 px-4 rounded-xl border border-white/10 hover:bg-white/5 transition-colors font-medium"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="flex-1 py-3 px-4 rounded-xl bg-red-500 hover:bg-red-600 transition-all font-medium active:scale-[0.98]"
+            >
+              Sign Out
+            </button>
+          </div>
+        </Modal>
       )}
 
       {/* Sidebar */}
@@ -1395,13 +1391,13 @@ const createNewChat = async () => {
                   type="button"
                   onClick={() => setShowFullSyncConfirm(true)}
                   disabled={isSyncing}
-                  className="mt-1.5 w-full text-left px-1 text-[10px] text-white/35 hover:text-amber-400/90 disabled:opacity-30 transition-colors"
+                  className="mt-1.5 w-full text-left px-1 text-xs text-white/55 hover:text-amber-400/90 disabled:opacity-30 transition-colors"
                 >
                   Full rebuild (all pages)…
                 </button>
                 <div className="px-1 pt-1">
-                  <p className="text-[10px] font-medium text-white/45">Last synced</p>
-                  <p className="mt-0.5 text-[11px] text-white/65 truncate">
+                  <p className="text-xs font-medium text-white/55">Last synced</p>
+                  <p className="mt-0.5 text-xs text-white/65 truncate">
                     {formatSyncDisplay(lastSyncedAt)}
                   </p>
                 </div>
@@ -1421,7 +1417,7 @@ const createNewChat = async () => {
 
           {/* Recent chats header with an All / Today filter */}
           <div className="flex items-center justify-between mb-3 px-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-white/50">Recent Chats</span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-white/55">Recent Chats</span>
             <div role="group" aria-label="Filter chats" className="flex rounded-lg border border-white/10 p-0.5 text-xs font-medium">
               {([["All", false], ["Today", true]] as const).map(([label, todayOnly]) => (
                 <button
@@ -1468,7 +1464,7 @@ const createNewChat = async () => {
                   type="button"
                   onClick={(e) => requestDeleteChat(chat, e)}
                   disabled={isLoadingChats || isLoading}
-                  className="shrink-0 p-2.5 md:p-2 mr-1 rounded-md text-white/30 hover:text-red-400 hover:bg-red-500/10 opacity-70 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-all disabled:opacity-40"
+                  className="shrink-0 p-2.5 md:p-2 mr-1 rounded-md text-white/50 hover:text-red-400 hover:bg-red-500/10 opacity-70 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-all disabled:opacity-40"
                   title="Delete chat"
                   aria-label={`Delete ${chat.title || "chat"}`}
                 >
@@ -1477,7 +1473,7 @@ const createNewChat = async () => {
               </div>
             ))}
             {!visibleChats.length && (
-              <p className="text-xs text-white/35 px-2">{showTodayChatsOnly ? "No chats today." : "No chats yet."}</p>
+              <p className="text-xs text-white/55 px-2">{showTodayChatsOnly ? "No chats today." : "No chats yet."}</p>
             )}
           </div>
         </div>
@@ -1494,7 +1490,7 @@ const createNewChat = async () => {
             )}
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium truncate">{session.user?.name}</p>
-              <p className="text-xs text-white/45 truncate">{session.user?.email}</p>
+              <p className="text-xs text-white/55 truncate">{session.user?.email}</p>
             </div>
           </div>
           <button
@@ -1573,7 +1569,7 @@ const createNewChat = async () => {
           {!chatsReady || isLoadingChats ? (
             <div className="h-full flex flex-col items-center justify-center text-center">
               <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
-              <p className="mt-4 text-sm text-white/40">Loading chat...</p>
+              <p className="mt-4 text-sm text-white/55">Loading chat...</p>
             </div>
           ) : messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto px-4">
@@ -1715,7 +1711,7 @@ const createNewChat = async () => {
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
-                              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                                 {copiedMessageId === (msg.id || `user-${idx}`) ? "Copied!" : "Copy query"}
                               </span>
                             </button>
@@ -1731,7 +1727,7 @@ const createNewChat = async () => {
                                 className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
-                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                                   Edit query
                                 </span>
                               </button>
@@ -1756,7 +1752,7 @@ const createNewChat = async () => {
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
-                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                           {copiedMessageId === (msg.id || `bot-${idx}`) ? "Copied!" : "Copy response"}
                         </span>
                       </button>
@@ -1772,7 +1768,7 @@ const createNewChat = async () => {
                         }`}
                       >
                         <ThumbsUp className="w-3.5 h-3.5" />
-                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                           Good response
                         </span>
                       </button>
@@ -1788,7 +1784,7 @@ const createNewChat = async () => {
                         }`}
                       >
                         <ThumbsDown className="w-3.5 h-3.5" />
-                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                           Bad response
                         </span>
                       </button>
@@ -1801,7 +1797,7 @@ const createNewChat = async () => {
                           className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
-                          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-[10px] text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                             Regenerate response
                           </span>
                         </button>
@@ -1809,7 +1805,7 @@ const createNewChat = async () => {
                     </div>
                   )}
                   {responseTimestamp && msg.content.trim() && (
-                    <p className="mt-1 px-1 text-[11px] text-white/40">{responseTimestamp}</p>
+                    <p className="mt-1 px-1 text-xs text-white/55">{responseTimestamp}</p>
                   )}
                 </div>
               );

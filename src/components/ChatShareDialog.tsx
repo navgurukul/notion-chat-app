@@ -19,6 +19,7 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
   const [copied, setCopied] = useState(false);
   const [copyFallback, setCopyFallback] = useState(false);
   const [actionError, setActionError] = useState(false);
+  const [confirmReshare, setConfirmReshare] = useState(false);
   const createControllerRef = useRef<AbortController | null>(null);
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const actionLockRef = useRef(false);
@@ -89,6 +90,7 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
       setCopied(false);
       setCopyFallback(false);
       setActionError(false);
+      setConfirmReshare(false);
       setView("loading");
       setIsCreating(false);
       return;
@@ -99,6 +101,7 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
     setCopied(false);
     setCopyFallback(false);
     setActionError(false);
+    setConfirmReshare(false);
     setView("loading");
     setIsCreating(false);
 
@@ -127,6 +130,7 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
     setCopied(false);
     setCopyFallback(false);
     setActionError(false);
+    setConfirmReshare(false);
     if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
     copyTimerRef.current = null;
     setView("loading");
@@ -135,7 +139,6 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
 
   const createLink = async (reshare = false) => {
     if (!sessionId || actionLockRef.current) return;
-    if (reshare && !window.confirm("Create a new link? The old link will stop working.")) return;
     actionLockRef.current = true;
     const controller = new AbortController();
     createControllerRef.current = controller;
@@ -155,6 +158,7 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
       if (!data.token) throw new Error();
       setToken(data.token);
       setActionError(false);
+      setConfirmReshare(false);
       setView("link");
     } catch {
       if (!controller.signal.aborted) {
@@ -253,14 +257,38 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
             <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-white/60">
               This chat already has a link. It can&apos;t be shown again.
             </div>
-            <button
-              type="button"
-              onClick={() => createLink(true)}
-              disabled={isCreating}
-              className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium transition-colors hover:bg-blue-500 disabled:opacity-50"
-            >
-              {isCreating ? "Creating link…" : "Create new link"}
-            </button>
+            {confirmReshare ? (
+              <div className="space-y-3">
+                <p className="text-sm text-white/75">The current link will stop working. Create a new one?</p>
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    autoFocus
+                    onClick={() => setConfirmReshare(false)}
+                    disabled={isCreating}
+                    className="flex-1 rounded-xl border border-white/10 px-4 py-3 text-sm font-medium transition-colors hover:bg-white/5 disabled:opacity-50"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => createLink(true)}
+                    disabled={isCreating}
+                    className="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium transition-colors hover:bg-blue-500 disabled:opacity-50"
+                  >
+                    {isCreating ? "Creating link…" : "Create new link"}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmReshare(true)}
+                className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium transition-colors hover:bg-blue-500"
+              >
+                Create new link
+              </button>
+            )}
             {actionError && <p role="alert" className="text-sm text-red-400">Something went wrong. Please try again.</p>}
             {/* <button type="button" onClick={stopSharing} disabled={isCreating} className="w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 disabled:opacity-50">Stop sharing</button> */}
           </div>
@@ -299,7 +327,7 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
             </div>
             {copyFallback && <p role="status" className="mt-2 text-xs text-white/60">Press Ctrl+C to copy</p>}
             {actionError && <p role="alert" className="mt-2 text-sm text-red-400">Something went wrong. Please try again.</p>}
-            <p className="mt-3 text-xs text-white/45">This link is shown only once. Copy it now.</p>
+            <p className="mt-3 text-xs text-white/55">This link is shown only once. Copy it now.</p>
             {/* <button type="button" onClick={stopSharing} disabled={isCreating} className="mt-4 w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 disabled:opacity-50">Stop sharing</button> */}
           </div>
         )}

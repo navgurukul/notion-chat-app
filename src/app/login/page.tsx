@@ -77,7 +77,7 @@ export default function LoginPage() {
           Continue with Google
         </button>
 
-        <p className="mt-8 text-center text-xs text-white/40">
+        <p className="mt-8 text-center text-xs text-white/55">
           By signing in, you agree to our Terms of Service and Privacy Policy.
         </p>
       </div>
