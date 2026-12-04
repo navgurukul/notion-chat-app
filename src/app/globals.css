@@ -50,7 +50,7 @@ body {
   color: #334155;
 }
 
-.light-theme [class~="placeholder:text-white/30"]::placeholder {
+.light-theme [class~="placeholder:text-white/50"]::placeholder {
   color: #64748b;
   opacity: 1;
 }
