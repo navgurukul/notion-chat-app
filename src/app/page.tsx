@@ -3,7 +3,7 @@
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useRef, memo } from "react";
-import { Send, LogOut, MessageSquare, ChevronsUpDown, Bot, User, Loader2, AlertTriangle, X, RefreshCw, CheckCircle, XCircle, Plus, Trash2, Share2, PanelLeftClose, PanelLeftOpen, Square, Pencil, RotateCcw, ThumbsUp, ThumbsDown, Copy, Check, Mic, MicOff, Sun, Moon } from "lucide-react";
+import { Send, LogOut, MessageSquare, Bot, User, Loader2, AlertTriangle, X, RefreshCw, CheckCircle, XCircle, Plus, Trash2, Share2, PanelLeftClose, PanelLeftOpen, Square, Pencil, RotateCcw, ThumbsUp, ThumbsDown, Copy, Check, Mic, MicOff, Sun, Moon } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { hasKnowledgeBaseAccess } from "@/lib/shared/access";
@@ -80,6 +80,13 @@ function injectEmojiIntoMarkdown(content: string, emoji: string): string {
   return `${emoji} ${content}`;
 }
 
+
+const SUGGESTED_PROMPTS = [
+  "What can you help me with?",
+  "Which tasks are currently in progress?",
+  "What policies are documented in Notion?",
+  "Summarize the latest project updates",
+];
 
 type ChatSession = {
   id: string;
@@ -395,6 +402,16 @@ export default function ChatPage() {
       setSidebarOpen(false);
     }
   }, []);
+
+  const anyModalOpen = Boolean(chatPendingDelete || showLogoutConfirm || showFullSyncConfirm || shareSessionId);
+  useEffect(() => {
+    if (!sidebarOpen || anyModalOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && window.innerWidth < 768) setSidebarOpen(false);
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [sidebarOpen, anyModalOpen]);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -1169,11 +1186,13 @@ const createNewChat = async () => {
   if (!session) return null;
 
   const today = new Date();
+  // "Today" means chats with activity today. DB timestamps are UTC without an
+  // offset, so parse them as UTC before comparing with the local date.
   const todayChats = chatSessions.filter((chat) => {
-    const createdAt = new Date(chat.created_at.replace(" ", "T"));
-    return createdAt.getFullYear() === today.getFullYear()
-      && createdAt.getMonth() === today.getMonth()
-      && createdAt.getDate() === today.getDate();
+    const lastActive = new Date(parseSyncTimestamp(chat.updated_at || chat.created_at));
+    return lastActive.getFullYear() === today.getFullYear()
+      && lastActive.getMonth() === today.getMonth()
+      && lastActive.getDate() === today.getDate();
   });
   const visibleChats = showTodayChatsOnly ? todayChats : chatSessions;
 
@@ -1312,7 +1331,10 @@ const createNewChat = async () => {
       )}
 
       {/* Sidebar */}
-      <aside className={`${sidebarOpen ? "w-80 max-w-[85vw]" : "w-0"} fixed md:relative inset-y-0 left-0 z-40 md:z-auto shrink-0 overflow-hidden transition-[width] duration-300 ease-in-out bg-[#121212] md:bg-white/5 border-r border-white/10 backdrop-blur-xl flex flex-col`}>
+      <aside
+        inert={!sidebarOpen}
+        className={`${sidebarOpen ? "translate-x-0 md:ml-0" : "-translate-x-full md:translate-x-0 md:-ml-80"} w-80 max-w-[85vw] fixed md:relative inset-y-0 left-0 z-40 md:z-auto shrink-0 overflow-hidden transition-[margin,transform] duration-300 ease-in-out bg-[#121212] md:bg-white/5 border-r border-white/10 backdrop-blur-xl flex flex-col`}
+      >
         <div className="p-6 border-b border-white/10">
           {/* Sidebar brand header */}
           <div className="flex items-center gap-3 mb-6">
@@ -1397,19 +1419,24 @@ const createNewChat = async () => {
             New Chat
           </button>
 
-          {/* Recent Chats header — single MessageSquare icon for all chats */}
+          {/* Recent chats header with an All / Today filter */}
           <div className="flex items-center justify-between mb-3 px-2">
-            <button
-              type="button"
-              onClick={() => setShowTodayChatsOnly((current) => !current)}
-              className={`flex items-center gap-2 transition-colors ${showTodayChatsOnly ? "text-blue-300" : "text-white/30 hover:text-white/70"}`}
-              title={showTodayChatsOnly ? "Show all chats" : "Show today's chats"}
-              aria-label={showTodayChatsOnly ? "Show all chats" : "Show today's chats"}
-              aria-pressed={showTodayChatsOnly}
-            >
-              <ChevronsUpDown className="w-3.5 h-3.5" />
-              <span className="text-xs font-semibold uppercase tracking-wider">Recent Chats</span>
-            </button>
+            <span className="text-xs font-semibold uppercase tracking-wider text-white/50">Recent Chats</span>
+            <div role="group" aria-label="Filter chats" className="flex rounded-lg border border-white/10 p-0.5 text-xs font-medium">
+              {([["All", false], ["Today", true]] as const).map(([label, todayOnly]) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setShowTodayChatsOnly(todayOnly)}
+                  aria-pressed={showTodayChatsOnly === todayOnly}
+                  className={`rounded-md px-2.5 py-1 transition-colors ${
+                    showTodayChatsOnly === todayOnly ? "bg-white/10 text-white" : "text-white/50 hover:text-white"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="space-y-2 mb-6">
@@ -1549,14 +1576,27 @@ const createNewChat = async () => {
               <p className="mt-4 text-sm text-white/40">Loading chat...</p>
             </div>
           ) : messages.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto px-4">
+            <div className="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto px-4">
               <div className="p-6 rounded-3xl bg-blue-600/10 mb-6">
                 <Bot className="w-12 h-12 text-blue-500" />
               </div>
               <h3 className="text-2xl font-bold mb-2">How can I help you?</h3>
-              <p className="text-white/40">
+              <p className="text-white/60">
                 Ask me anything about the content in your Notion database. I can summarize, find details, and answer specific questions.
               </p>
+              <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
+                {SUGGESTED_PROMPTS.map((prompt) => (
+                  <button
+                    key={prompt}
+                    type="button"
+                    onClick={() => handleSend(prompt)}
+                    disabled={!activeSessionId || isLoading}
+                    className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-sm text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white disabled:opacity-50"
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
             </div>
           ) : (
             messages.map((msg, idx) => {
@@ -1590,7 +1630,7 @@ const createNewChat = async () => {
                 : null;
 
               return (
-                <div key={idx} className="space-y-2 group/msg">
+                <div key={idx} className="mx-auto w-full max-w-4xl space-y-2 group/msg">
                   <div
                     className={`flex w-full ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                   >
@@ -1776,7 +1816,7 @@ const createNewChat = async () => {
             })
           )}
           {isLoading && messages[messages.length - 1]?.role === "user" && (
-            <div className="flex justify-start">
+            <div className="mx-auto flex w-full max-w-4xl justify-start">
               <div className="p-3.5 sm:p-4 rounded-2xl bg-blue-600/10 border border-blue-500/10 rounded-tl-none">
                 <div className="flex gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce [animation-delay:-0.3s]" />
