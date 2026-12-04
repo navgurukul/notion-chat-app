@@ -267,14 +267,14 @@ const ChatInputForm = memo(function ChatInputForm({
         disabled={!activeSessionId || isLoadingChats}
         placeholder={isListening ? "Listening… speak now" : activeSessionId ? "Ask anything..." : "Creating chat..."}
         rows={1}
-        className="w-full min-h-[54px] max-h-40 resize-none overflow-hidden bg-transparent py-4 pl-4 pr-24 text-sm text-white placeholder:text-white/30 focus:outline-none sm:text-base"
+        className="w-full min-h-[54px] max-h-40 resize-none overflow-hidden bg-transparent py-4 pl-4 pr-24 text-base text-white placeholder:text-white/30 focus:outline-none"
       />
       {!isLoading && (
         <button
           type="button"
           onClick={toggleVoiceInput}
           disabled={!speechSupported || !activeSessionId || isLoadingChats}
-          className={`absolute right-[52px] top-1/2 -translate-y-1/2 p-2.5 rounded-xl transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${isListening ? "bg-red-500/15 text-red-300 hover:bg-red-500/25" : "text-white/55 hover:bg-white/10 hover:text-white"}`}
+          className={`absolute right-[52px] bottom-2 p-2.5 rounded-xl transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${isListening ? "bg-red-500/15 text-red-300 hover:bg-red-500/25" : "text-white/55 hover:bg-white/10 hover:text-white"}`}
           title={!speechSupported ? "Voice input isn’t supported in this browser" : isListening ? "Stop recording (Enter)" : "Record a voice message"}
           aria-label={!speechSupported ? "Voice input isn’t supported in this browser" : isListening ? "Stop recording (Enter)" : "Record a voice message"}
         >
@@ -285,7 +285,7 @@ const ChatInputForm = memo(function ChatInputForm({
         <button
           type="button"
           onClick={onStopClick}
-          className={`absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-xl text-white transition-all duration-200 flex items-center justify-center min-h-[36px] ${
+          className={`absolute right-2 bottom-2.5 p-2 rounded-xl text-white transition-all duration-200 flex items-center justify-center min-h-[36px] ${
             stopConfirmState === "confirm"
               ? "bg-red-700 hover:bg-red-800 px-3 animate-pulse"
               : "bg-red-500 hover:bg-red-600"
@@ -302,7 +302,7 @@ const ChatInputForm = memo(function ChatInputForm({
         <button
           type="submit"
           disabled={!text.trim() || !activeSessionId}
-          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-xl bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-50 disabled:hover:bg-blue-600 transition-all font-semibold"
+          className="absolute right-2 bottom-2.5 p-2 rounded-xl bg-blue-600 text-white hover:bg-blue-500 disabled:opacity-50 disabled:hover:bg-blue-600 transition-all font-semibold"
           title="Send message"
         >
           <Send className="w-5 h-5" />
@@ -1161,7 +1161,7 @@ const createNewChat = async () => {
   const visibleChats = showTodayChatsOnly ? todayChats : chatSessions;
 
   return (
-    <div className={`chat-theme-root flex h-screen overflow-hidden relative ${theme === "light" ? "light-theme" : "bg-[#0a0a0a] text-white"}`}>
+    <div className={`chat-theme-root flex h-dvh overflow-hidden relative ${theme === "light" ? "light-theme" : "bg-[#0a0a0a] text-white"}`}>
       {/* Mobile backdrop overlay for sidebar */}
       {sidebarOpen && (
         <div
@@ -1578,7 +1578,7 @@ const createNewChat = async () => {
                         <textarea
                           value={editingText}
                           onChange={(e) => setEditingText(e.target.value)}
-                          className="w-full p-3 rounded-xl bg-white/5 border border-white/20 focus:outline-none focus:border-blue-500 text-sm text-white resize-none"
+                          className="w-full p-3 rounded-xl bg-white/5 border border-white/20 focus:outline-none focus:border-blue-500 text-base sm:text-sm text-white resize-none"
                           rows={3}
                         />
                         <div className="flex gap-2 justify-end">
