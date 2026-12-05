@@ -4,11 +4,10 @@ import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useRef, memo } from "react";
 import { Send, LogOut, MessageSquare, Bot, User, Loader2, AlertTriangle, X, RefreshCw, CheckCircle, XCircle, Plus, Trash2, Share2, PanelLeftClose, PanelLeftOpen, Square, Pencil, RotateCcw, ThumbsUp, ThumbsDown, Copy, Check, Mic, MicOff, Sun, Moon } from "lucide-react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
 import { hasKnowledgeBaseAccess } from "@/lib/shared/access";
 import ChatShareDialog from "@/components/ChatShareDialog";
 import Modal from "@/components/Modal";
+import ChatMarkdown from "@/components/ChatMarkdown";
 import { APP_NAME } from "@/lib/shared/brand";
 import { setTheme, useTheme } from "@/lib/shared/theme";
 import {
@@ -1665,27 +1664,11 @@ const createNewChat = async () => {
                             </div>
                           ) : null}
                           {msg.content.trim() ? (
-                            <div className="chat-answer min-w-0 max-w-full text-sm leading-7 text-slate-200 prose prose-invert prose-sm max-w-none prose-p:my-2.5 prose-p:leading-7 prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-white prose-headings:mt-5 prose-headings:mb-2 prose-h1:text-lg prose-h2:text-base prose-h3:text-sm prose-h4:text-sm prose-ul:my-3 prose-ol:my-3 prose-li:my-1.5 prose-li:marker:text-slate-500 prose-strong:text-white prose-a:text-slate-200 prose-a:underline prose-a:decoration-white/40 prose-a:underline-offset-2 prose-blockquote:border-slate-500 prose-blockquote:bg-white/[0.03] prose-blockquote:rounded-r-lg prose-blockquote:py-1 prose-blockquote:text-slate-300 prose-table:text-sm prose-th:border prose-th:border-white/15 prose-th:bg-white/5 prose-th:px-3 prose-th:py-2 prose-th:text-left prose-td:border prose-td:border-white/10 prose-td:px-3 prose-td:py-2 prose-pre:max-w-full prose-pre:overflow-x-auto prose-pre:rounded-xl prose-pre:bg-slate-950/70 prose-pre:border prose-pre:border-white/10 prose-code:text-slate-200 prose-code:before:content-none prose-code:after:content-none">
-                              <ReactMarkdown
-                                remarkPlugins={[remarkGfm]}
-                                components={{
-                                  a: ({ href, children }) => (
-                                    <a href={href} target="_blank" rel="noopener noreferrer">
-                                      {children}
-                                    </a>
-                                  ),
-                                  table: ({ children }) => (
-                                    <div className="my-4 max-w-full overflow-x-auto rounded-xl border border-white/10">
-                                      <table className="m-0 w-full">{children}</table>
-                                    </div>
-                                  ),
-                                }}
-                              >
-                                {msg.role === "bot" && msg.emotion && msg.emotion !== "neutral" && emotionConfig[msg.emotion]?.emoji
+                            <ChatMarkdown content={
+                                msg.role === "bot" && msg.emotion && msg.emotion !== "neutral" && emotionConfig[msg.emotion]?.emoji
                                   ? injectEmojiIntoMarkdown(msg.content, emotionConfig[msg.emotion].emoji)
-                                  : msg.content}
-                              </ReactMarkdown>
-                            </div>
+                                  : msg.content
+                              } />
                           ) : null}
                         </div>
 

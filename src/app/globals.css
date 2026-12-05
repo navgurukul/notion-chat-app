@@ -108,49 +108,6 @@ body {
   color: #fff;
 }
 
-.light-theme .chat-answer {
-  color: #334155;
-}
-
-.light-theme .chat-answer strong {
-  color: #1e293b !important;
-}
-
-.light-theme .chat-answer.prose-invert :is(h1, h2, h3, h4, h5, h6) {
-  color: #0f172a !important;
-}
-
-.light-theme .chat-answer a {
-  color: #1e3a8a !important;
-  text-decoration-color: #1e3a8a;
-}
-
-.light-theme .chat-answer blockquote {
-  color: #475569;
-  background-color: #f1f5f9;
-}
-
-.light-theme .chat-answer code {
-  color: #334155;
-}
-
-.light-theme .chat-answer pre {
-  color: #334155;
-  background-color: #e2e8f0;
-}
-
-.light-theme .chat-answer.prose-invert {
-  --tw-prose-body: #334155;
-  --tw-prose-headings: #0f172a;
-  --tw-prose-bold: #0f172a;
-  --tw-prose-links: #1e293b;
-  --tw-prose-code: #334155;
-  --tw-prose-pre-bg: #e2e8f0;
-  --tw-prose-pre-code: #334155;
-  --tw-prose-th-borders: #cbd5e1;
-  --tw-prose-td-borders: #cbd5e1;
-}
-
 .light-theme .theme-toggle {
   color: #475569;
 }
@@ -158,6 +115,26 @@ body {
 .light-theme .theme-toggle:hover {
   color: #0f172a;
   background-color: rgb(15 23 42 / 8%);
+}
+
+/* Markdown colours for both themes, derived from the --fg / --code tokens. */
+.chat-answer {
+  --tw-prose-body: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: color-mix(in oklab, var(--fg) 75%, transparent);
+  --tw-prose-links: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: color-mix(in oklab, var(--fg) 55%, transparent);
+  --tw-prose-bullets: color-mix(in oklab, var(--fg) 45%, transparent);
+  --tw-prose-hr: color-mix(in oklab, var(--fg) 15%, transparent);
+  --tw-prose-quotes: color-mix(in oklab, var(--fg) 75%, transparent);
+  --tw-prose-quote-borders: color-mix(in oklab, var(--fg) 30%, transparent);
+  --tw-prose-captions: color-mix(in oklab, var(--fg) 55%, transparent);
+  --tw-prose-code: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-pre-code: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-pre-bg: var(--code);
+  --tw-prose-th-borders: color-mix(in oklab, var(--fg) 15%, transparent);
+  --tw-prose-td-borders: color-mix(in oklab, var(--fg) 10%, transparent);
 }
 
 .chat-answer {
