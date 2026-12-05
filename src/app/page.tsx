@@ -10,6 +10,7 @@ import { hasKnowledgeBaseAccess } from "@/lib/shared/access";
 import ChatShareDialog from "@/components/ChatShareDialog";
 import Modal from "@/components/Modal";
 import { APP_NAME } from "@/lib/shared/brand";
+import { setTheme, useTheme } from "@/lib/shared/theme";
 import {
   extractFinalAnswer,
   stripInternalReasoning,
@@ -369,20 +370,8 @@ export default function ChatPage() {
   const chatAbortControllerRef = useRef<AbortController | null>(null);
   const chatRequestIdRef = useRef(0);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
-
-  useEffect(() => {
-    const savedTheme = window.localStorage.getItem("notion-chat-theme");
-    if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
-  }, []);
-
-  const toggleTheme = () => {
-    setTheme((current) => {
-      const next = current === "dark" ? "light" : "dark";
-      window.localStorage.setItem("notion-chat-theme", next);
-      return next;
-    });
-  };
+  const theme = useTheme();
+  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
   const [stopConfirmState, setStopConfirmState] = useState<"idle" | "confirm">("idle");
   const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState("");
