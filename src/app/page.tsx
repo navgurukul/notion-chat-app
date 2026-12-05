@@ -9,6 +9,7 @@ import remarkGfm from "remark-gfm";
 import { hasKnowledgeBaseAccess } from "@/lib/shared/access";
 import ChatShareDialog from "@/components/ChatShareDialog";
 import Modal from "@/components/Modal";
+import { APP_NAME } from "@/lib/shared/brand";
 import {
   extractFinalAnswer,
   stripInternalReasoning,
@@ -43,14 +44,14 @@ interface Message {
   feedback?: "good" | "bad" | null;
 }
 
-const emotionConfig: Record<string, { label: string; adjective: string; emoji: string; classes: string }> = {
-  funny: { label: "Playful", adjective: "Playfully", emoji: "✨", classes: "bg-amber-500/10 text-amber-400 border-amber-500/20" },
-  happy: { label: "Happy", adjective: "Warmly", emoji: "😊", classes: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" },
-  sad: { label: "Gentle", adjective: "Gently", emoji: "🤝", classes: "bg-indigo-500/10 text-indigo-400 border-indigo-500/20" },
-  angry: { label: "Patient", adjective: "Patiently", emoji: "😐", classes: "bg-rose-500/10 text-rose-400 border-rose-500/20" },
-  frustrated: { label: "Action-oriented", adjective: "Directly", emoji: "🛠️", classes: "bg-orange-500/10 text-orange-400 border-orange-500/20" },
-  curious: { label: "Curious", adjective: "Curiously", emoji: "🔍", classes: "bg-cyan-500/10 text-cyan-400 border-cyan-500/20" },
-  neutral: { label: "Professional", adjective: "Professionally", emoji: "😐", classes: "bg-white/5 text-white/50 border-white/10" },
+const emotionConfig: Record<string, { emoji: string }> = {
+  funny: { emoji: "✨" },
+  happy: { emoji: "😊" },
+  sad: { emoji: "🤝" },
+  angry: { emoji: "😐" },
+  frustrated: { emoji: "🛠️" },
+  curious: { emoji: "🔍" },
+  neutral: { emoji: "😐" },
 };
 
 function injectEmojiIntoMarkdown(content: string, emoji: string): string {
@@ -1337,7 +1338,7 @@ const createNewChat = async () => {
             <div className="p-2 rounded-lg bg-blue-600">
               <MessageSquare className="w-6 h-6" />
             </div>
-            <h1 className="min-w-0 flex-1 truncate text-xl font-bold tracking-tight">NG Notion chatbot</h1>
+            <h1 className="min-w-0 flex-1 truncate text-xl font-bold tracking-tight">{APP_NAME}</h1>
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
@@ -1523,7 +1524,9 @@ const createNewChat = async () => {
               <PanelLeftOpen className="w-5 h-5" />
             </button>
           )}
-          <h2 className="min-w-0 flex-1 truncate text-lg font-medium">Chat Assistant</h2>
+          <h2 className="min-w-0 flex-1 truncate text-lg font-medium">
+            {chatSessions.find((chat) => chat.id === activeSessionId)?.title || "New Chat"}
+          </h2>
           {!sidebarOpen && (
             <button
               type="button"
@@ -1667,7 +1670,7 @@ const createNewChat = async () => {
                               <span>{thinkingLabel}</span>
                             </div>
                           ) : !msg.content.trim() && isPendingBot ? (
-                            <div className="inline-flex items-center gap-2 px-1 py-0.5 text-xs text-blue-300/80">
+                            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-2 text-xs font-medium text-blue-100/80">
                               <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
                               <span>Generating answer...</span>
                             </div>
@@ -1814,10 +1817,9 @@ const createNewChat = async () => {
           {isLoading && messages[messages.length - 1]?.role === "user" && (
             <div className="mx-auto flex w-full max-w-4xl justify-start">
               <div className="p-3.5 sm:p-4 rounded-2xl bg-blue-600/10 border border-blue-500/10 rounded-tl-none">
-                <div className="flex gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce [animation-delay:-0.3s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce [animation-delay:-0.15s]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-2 text-xs font-medium text-blue-100/80">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
+                  <span>Searching Notion...</span>
                 </div>
               </div>
             </div>
@@ -1835,7 +1837,7 @@ const createNewChat = async () => {
             onStopClick={handleStopClick}
           />
           <p className="mx-auto mt-3 w-full max-w-4xl px-2 text-center text-xs leading-relaxed text-white/55">
-            Notion Chatbot can make mistakes. Check important info.
+            {APP_NAME} can make mistakes. Check important info.
           </p>
         </div>
       </main>

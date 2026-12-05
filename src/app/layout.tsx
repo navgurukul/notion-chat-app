@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
-
-const geistSans = { variable: "font-sans" };
-const geistMono = { variable: "font-mono" };
+import { APP_NAME } from "@/lib/shared/brand";
 
 export const metadata: Metadata = {
-  title: "Notion AI Chat",
+  title: APP_NAME,
   description: "Chat with your Notion database using AI",
 };
 
@@ -24,7 +21,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className="antialiased"
         suppressHydrationWarning
       >
         <Providers>{children}</Providers>
