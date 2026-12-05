@@ -1,140 +1,63 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* `light:` applies a class only in light theme, for accent colours that need a
+   darker shade on a light background (e.g. text-red-300 light:text-red-700). */
+@custom-variant light (&:where(.light, .light *));
+
+/* Theme tokens. Dark is the default; <html class="light"> switches to light.
+   Neutrals use one `fg` colour at different opacities (text-fg/60, bg-fg/5,
+   border-fg/10) so the visual hierarchy is the same in both themes. */
 :root {
-  --background: #0a0a0a;
-  --foreground: #ffffff;
+  color-scheme: dark;
+  --app: #0a0a0a;
+  --sidebar: #121212;
+  --elevated: #1a1a1a;
+  --fg: #ffffff;
+  --code: rgb(2 6 23 / 70%);
+}
+
+:root.light {
+  color-scheme: light;
+  --app: #f8fafc;
+  --sidebar: #f1f5f9;
+  --elevated: #ffffff;
+  /* Black (not slate-900) so text at /55 still reaches 4.5:1 on these backgrounds. */
+  --fg: #000000;
+  --code: #e2e8f0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-app: var(--app);
+  --color-sidebar: var(--sidebar);
+  --color-elevated: var(--elevated);
+  --color-fg: var(--fg);
+  --color-code: var(--code);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--app);
+  color: var(--fg);
 }
 
-.chat-theme-root.light-theme {
-  color: #172033;
-  background: #f8fafc;
-}
-
-.light-theme [class*="bg-[#0a0a0a]"],
-.light-theme [class*="bg-[#121212]"],
-.light-theme [class*="bg-[#1a1a1a]"] {
-  background-color: #f8fafc;
-}
-
-.light-theme [class*="bg-[#0a0a0a]/"] {
-  background-color: rgb(248 250 252 / 92%);
-}
-
-.light-theme [class~="bg-white/5"],
-.light-theme [class~="bg-white/10"],
-.light-theme [class~="bg-white/[0.08]"],
-.light-theme [class~="bg-white/[0.07]"],
-.light-theme [class~="bg-white/[0.03]"] {
-  background-color: rgb(15 23 42 / 5%);
-}
-
-.light-theme [class*="border-white/"] {
-  border-color: rgb(15 23 42 / 12%);
-}
-
-.light-theme [class*="text-white"] {
-  color: #334155;
-}
-
-.light-theme [class~="placeholder:text-white/50"]::placeholder {
-  color: #64748b;
-  opacity: 1;
-}
-
-.light-theme [class~="text-blue-100/80"],
-.light-theme [class~="text-blue-200"] {
-  color: #1e3a8a;
-}
-
-.light-theme [class~="text-blue-300"],
-.light-theme [class~="text-blue-300/80"],
-.light-theme [class~="text-blue-400"] {
-  color: #1d4ed8;
-}
-
-.light-theme [class~="bg-blue-600/20"] {
-  background-color: #dbeafe;
-}
-
-.light-theme [class~="bg-blue-600/10"] {
-  background-color: #f1f5f9;
-}
-
-.light-theme [class~="border-blue-500/30"] {
-  border-color: #93c5fd;
-}
-
-.light-theme button.bg-blue-600,
-.light-theme button.bg-blue-500,
-.light-theme button.bg-red-500,
-.light-theme button.bg-red-600,
-.light-theme button.bg-red-700,
-.light-theme button.bg-amber-600,
-.light-theme button.bg-amber-500 {
-  color: #fff;
-}
-
-.light-theme .chat-answer {
-  color: #334155;
-}
-
-.light-theme .chat-answer strong {
-  color: #1e293b !important;
-}
-
-.light-theme .chat-answer.prose-invert :is(h1, h2, h3, h4, h5, h6) {
-  color: #0f172a !important;
-}
-
-.light-theme .chat-answer a {
-  color: #1e3a8a !important;
-  text-decoration-color: #1e3a8a;
-}
-
-.light-theme .chat-answer blockquote {
-  color: #475569;
-  background-color: #f1f5f9;
-}
-
-.light-theme .chat-answer code {
-  color: #334155;
-}
-
-.light-theme .chat-answer pre {
-  color: #334155;
-  background-color: #e2e8f0;
-}
-
-.light-theme .chat-answer.prose-invert {
-  --tw-prose-body: #334155;
-  --tw-prose-headings: #0f172a;
-  --tw-prose-bold: #0f172a;
-  --tw-prose-links: #1e293b;
-  --tw-prose-code: #334155;
-  --tw-prose-pre-bg: #e2e8f0;
-  --tw-prose-pre-code: #334155;
-  --tw-prose-th-borders: #cbd5e1;
-  --tw-prose-td-borders: #cbd5e1;
-}
-
-.light-theme .theme-toggle {
-  color: #475569;
-}
-
-.light-theme .theme-toggle:hover {
-  color: #0f172a;
-  background-color: rgb(15 23 42 / 8%);
+/* Markdown colours for both themes, derived from the --fg / --code tokens. */
+.chat-answer {
+  --tw-prose-body: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: color-mix(in oklab, var(--fg) 75%, transparent);
+  --tw-prose-links: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: color-mix(in oklab, var(--fg) 55%, transparent);
+  --tw-prose-bullets: color-mix(in oklab, var(--fg) 45%, transparent);
+  --tw-prose-hr: color-mix(in oklab, var(--fg) 15%, transparent);
+  --tw-prose-quotes: color-mix(in oklab, var(--fg) 75%, transparent);
+  --tw-prose-quote-borders: color-mix(in oklab, var(--fg) 30%, transparent);
+  --tw-prose-captions: color-mix(in oklab, var(--fg) 55%, transparent);
+  --tw-prose-code: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-pre-code: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-pre-bg: var(--code);
+  --tw-prose-th-borders: color-mix(in oklab, var(--fg) 15%, transparent);
+  --tw-prose-td-borders: color-mix(in oklab, var(--fg) 10%, transparent);
 }
 
 .chat-answer {

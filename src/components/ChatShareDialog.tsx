@@ -231,42 +231,42 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
         aria-labelledby="chat-share-title"
         ref={dialogRef}
         tabIndex={-1}
-        className={`relative z-10 w-full max-w-lg rounded-2xl border border-white/10 bg-[#1a1a1a] p-5 shadow-2xl transition-all duration-200 sm:p-7 ${isVisible ? "scale-100 opacity-100" : "scale-[0.98] opacity-0"}`}
+        className={`relative z-10 w-full max-w-lg rounded-2xl border border-fg/10 bg-elevated p-5 shadow-2xl transition-all duration-200 sm:p-7 ${isVisible ? "scale-100 opacity-100" : "scale-[0.98] opacity-0"}`}
       >
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
             <h2 id="chat-share-title" className="text-xl font-semibold">Share chat</h2>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-white/55">
+            <p className="mt-2 max-w-md text-sm leading-relaxed text-fg/55">
               Anyone at NavGurukul with the link can view this chat. It is read only.
             </p>
           </div>
           <button
             type="button"
             onClick={close}
-            className="shrink-0 rounded-lg p-2 text-white/45 transition-colors hover:bg-white/10 hover:text-white"
+            className="shrink-0 rounded-lg p-2 text-fg/45 transition-colors hover:bg-fg/10 hover:text-fg"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {view === "loading" && <p className="text-sm text-white/60">Loading…</p>}
-        {view === "error" && <p role="alert" className="text-sm text-red-400">Something went wrong. Please try again.</p>}
+        {view === "loading" && <p className="text-sm text-fg/60">Loading…</p>}
+        {view === "error" && <p role="alert" className="text-sm text-red-400 light:text-red-600">Something went wrong. Please try again.</p>}
         {view === "already-shared" && (
           <div className="space-y-4">
-            <div className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-white/60">
+            <div className="rounded-xl border border-fg/10 bg-fg/[0.04] px-4 py-3 text-sm leading-relaxed text-fg/60">
               This chat already has a link. It can&apos;t be shown again.
             </div>
             {confirmReshare ? (
               <div className="space-y-3">
-                <p className="text-sm text-white/75">The current link will stop working. Create a new one?</p>
+                <p className="text-sm text-fg/75">The current link will stop working. Create a new one?</p>
                 <div className="flex gap-3">
                   <button
                     type="button"
                     autoFocus
                     onClick={() => setConfirmReshare(false)}
                     disabled={isCreating}
-                    className="flex-1 rounded-xl border border-white/10 px-4 py-3 text-sm font-medium transition-colors hover:bg-white/5 disabled:opacity-50"
+                    className="flex-1 rounded-xl border border-fg/10 px-4 py-3 text-sm font-medium transition-colors hover:bg-fg/5 disabled:opacity-50"
                   >
                     Cancel
                   </button>
@@ -274,7 +274,7 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
                     type="button"
                     onClick={() => createLink(true)}
                     disabled={isCreating}
-                    className="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium transition-colors hover:bg-blue-500 disabled:opacity-50"
+                    className="flex-1 rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
                   >
                     {isCreating ? "Creating link…" : "Create new link"}
                   </button>
@@ -284,13 +284,13 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
               <button
                 type="button"
                 onClick={() => setConfirmReshare(true)}
-                className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium transition-colors hover:bg-blue-500"
+                className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-500"
               >
                 Create new link
               </button>
             )}
-            {actionError && <p role="alert" className="text-sm text-red-400">Something went wrong. Please try again.</p>}
-            {/* <button type="button" onClick={stopSharing} disabled={isCreating} className="w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 disabled:opacity-50">Stop sharing</button> */}
+            {actionError && <p role="alert" className="text-sm text-red-400 light:text-red-600">Something went wrong. Please try again.</p>}
+            {/* <button type="button" onClick={stopSharing} disabled={isCreating} className="w-full rounded-xl border border-fg/10 bg-fg/[0.06] px-4 py-3 text-sm font-medium text-fg/80 transition-colors hover:bg-fg/10 disabled:opacity-50">Stop sharing</button> */}
           </div>
         )}
         {view === "create" && (
@@ -299,7 +299,7 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
               type="button"
               onClick={() => createLink()}
               disabled={isCreating}
-              className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium transition-colors hover:bg-blue-500 disabled:opacity-50"
+              className="w-full rounded-xl bg-blue-600 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-500 disabled:opacity-50"
             >
               {isCreating ? "Creating link…" : "Create share link"}
             </button>
@@ -307,28 +307,28 @@ export default function ChatShareDialog({ sessionId, isOpen, onClose }: ChatShar
         )}
         {view === "link" && token && (
           <div>
-            <div className="flex flex-col gap-2 rounded-xl border border-white/10 bg-black/20 p-2 sm:flex-row">
+            <div className="flex flex-col gap-2 rounded-xl border border-fg/10 bg-black/20 light:bg-fg/5 p-2 sm:flex-row">
               <input
                 ref={linkInputRef}
                 aria-label="Share link"
                 readOnly
                 value={`${window.location.origin}/shared/${token}`}
-                className="min-w-0 flex-1 rounded-lg bg-transparent px-2 py-2 text-sm text-white/75 outline-none"
+                className="min-w-0 flex-1 rounded-lg bg-transparent px-2 py-2 text-sm text-fg/75 outline-none"
               />
               <button
                 type="button"
                 onClick={copyLink}
                 disabled={isCreating}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.06] px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-fg/10 bg-fg/[0.06] px-3 py-2 text-sm font-medium text-fg/80 transition-colors hover:bg-fg/10 hover:text-fg"
               >
                 {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                 {copied ? "Copied" : "Copy link"}
               </button>
             </div>
-            {copyFallback && <p role="status" className="mt-2 text-xs text-white/60">Press Ctrl+C to copy</p>}
-            {actionError && <p role="alert" className="mt-2 text-sm text-red-400">Something went wrong. Please try again.</p>}
-            <p className="mt-3 text-xs text-white/55">This link is shown only once. Copy it now.</p>
-            {/* <button type="button" onClick={stopSharing} disabled={isCreating} className="mt-4 w-full rounded-xl border border-white/10 bg-white/[0.06] px-4 py-3 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 disabled:opacity-50">Stop sharing</button> */}
+            {copyFallback && <p role="status" className="mt-2 text-xs text-fg/60">Press Ctrl+C to copy</p>}
+            {actionError && <p role="alert" className="mt-2 text-sm text-red-400 light:text-red-600">Something went wrong. Please try again.</p>}
+            <p className="mt-3 text-xs text-fg/55">This link is shown only once. Copy it now.</p>
+            {/* <button type="button" onClick={stopSharing} disabled={isCreating} className="mt-4 w-full rounded-xl border border-fg/10 bg-fg/[0.06] px-4 py-3 text-sm font-medium text-fg/80 transition-colors hover:bg-fg/10 disabled:opacity-50">Stop sharing</button> */}
           </div>
         )}
       </section>
