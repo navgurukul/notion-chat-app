@@ -259,7 +259,7 @@ const ChatInputForm = memo(function ChatInputForm({
   return (
     <>
     <form onSubmit={handleSubmit} className="max-w-4xl mx-auto relative group">
-      <div className={`relative rounded-2xl border bg-white/5 transition-all focus-within:bg-white/[0.07] ${isListening ? "border-red-400/40 shadow-[0_0_0_3px_rgba(248,113,113,0.08)]" : "border-white/10 focus-within:border-blue-500/50"}`}>
+      <div className={`relative rounded-2xl border bg-fg/5 transition-all focus-within:bg-fg/[0.07] ${isListening ? "border-red-400/40 shadow-[0_0_0_3px_rgba(248,113,113,0.08)]" : "border-fg/10 focus-within:border-blue-500/50"}`}>
       <textarea
         ref={textareaRef}
         value={text}
@@ -276,14 +276,14 @@ const ChatInputForm = memo(function ChatInputForm({
         disabled={!activeSessionId || isLoadingChats}
         placeholder={isListening ? "Listening… speak now" : activeSessionId ? "Ask anything..." : "Creating chat..."}
         rows={1}
-        className="w-full min-h-[54px] max-h-40 resize-none overflow-hidden bg-transparent py-4 pl-4 pr-24 text-base text-white placeholder:text-white/50 focus:outline-none"
+        className="w-full min-h-[54px] max-h-40 resize-none overflow-hidden bg-transparent py-4 pl-4 pr-24 text-base text-fg placeholder:text-fg/50 focus:outline-none"
       />
       {!isLoading && (
         <button
           type="button"
           onClick={toggleVoiceInput}
           disabled={!speechSupported || !activeSessionId || isLoadingChats}
-          className={`absolute right-[52px] bottom-2 p-2.5 rounded-xl transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${isListening ? "bg-red-500/15 text-red-300 hover:bg-red-500/25" : "text-white/55 hover:bg-white/10 hover:text-white"}`}
+          className={`absolute right-[52px] bottom-2 p-2.5 rounded-xl transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${isListening ? "bg-red-500/15 text-red-300 light:text-red-700 hover:bg-red-500/25" : "text-fg/55 hover:bg-fg/10 hover:text-fg"}`}
           title={!speechSupported ? "Voice input isn’t supported in this browser" : isListening ? "Stop recording (Enter)" : "Record a voice message"}
           aria-label={!speechSupported ? "Voice input isn’t supported in this browser" : isListening ? "Stop recording (Enter)" : "Record a voice message"}
         >
@@ -319,9 +319,9 @@ const ChatInputForm = memo(function ChatInputForm({
       )}
       </div>
     </form>
-    <div className="max-w-4xl mx-auto min-h-5 px-2 pt-1 text-xs text-white/55 flex items-center justify-between" aria-live="polite">
+    <div className="max-w-4xl mx-auto min-h-5 px-2 pt-1 text-xs text-fg/55 flex items-center justify-between" aria-live="polite">
       <span>{speechError}</span>
-      {isListening && <span className="inline-flex items-center gap-1.5 text-red-300/80"><span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse" />Recording · Enter to stop</span>}
+      {isListening && <span className="inline-flex items-center gap-1.5 text-red-300/80 light:text-red-700"><span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse" />Recording · Enter to stop</span>}
     </div>
     </>
   );
@@ -1167,7 +1167,7 @@ const createNewChat = async () => {
 
   if (status === "loading") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-app text-fg">
         <Loader2 className="animate-spin h-10 w-10 text-blue-500" />
       </div>
     );
@@ -1187,7 +1187,7 @@ const createNewChat = async () => {
   const visibleChats = showTodayChatsOnly ? todayChats : chatSessions;
 
   return (
-    <div className={`chat-theme-root flex h-dvh overflow-hidden relative ${theme === "light" ? "light-theme" : "bg-[#0a0a0a] text-white"}`}>
+    <div className="flex h-dvh overflow-hidden relative bg-app text-fg">
       {/* Mobile backdrop overlay for sidebar */}
       {sidebarOpen && (
         <div
@@ -1200,21 +1200,21 @@ const createNewChat = async () => {
       {/* Full sync confirmation */}
       {showFullSyncConfirm && (
         <Modal onClose={() => setShowFullSyncConfirm(false)} labelledBy="full-sync-title" describedBy="full-sync-desc">
-          <div className="flex items-center gap-3 text-amber-400 mb-4">
+          <div className="flex items-center gap-3 text-amber-400 light:text-amber-600 mb-4">
             <AlertTriangle className="w-6 h-6" aria-hidden="true" />
             <h3 id="full-sync-title" className="text-xl font-bold">Full rebuild?</h3>
           </div>
-          <p id="full-sync-desc" className="text-white/60 text-sm mb-8 leading-relaxed">
+          <p id="full-sync-desc" className="text-fg/60 text-sm mb-8 leading-relaxed">
             This re-syncs every Notion page from Notion and rebuilds embeddings.
             It can take many hours. For routine updates use{" "}
-            <span className="text-white/80">Sync Notion</span> (also embeds when enabled in server .env).
+            <span className="text-fg/80">Sync Notion</span> (also embeds when enabled in server .env).
           </p>
           <div className="flex gap-3">
             <button
               type="button"
               data-autofocus
               onClick={() => setShowFullSyncConfirm(false)}
-              className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium transition-colors"
+              className="flex-1 px-4 py-2.5 rounded-xl bg-fg/5 hover:bg-fg/10 text-fg font-medium transition-colors"
             >
               Cancel
             </button>
@@ -1239,27 +1239,27 @@ const createNewChat = async () => {
             <button
               type="button"
               onClick={() => setChatPendingDelete(null)}
-              className="p-1 rounded-lg text-white/50 hover:text-white transition-colors"
+              className="p-1 rounded-lg text-fg/50 hover:text-fg transition-colors"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
           <h3 id="delete-chat-title" className="text-xl font-bold mb-2">Delete this chat?</h3>
-          <p id="delete-chat-desc" className="text-white/60 text-sm mb-2 leading-relaxed">
-            <span className="text-white/90 font-medium">
+          <p id="delete-chat-desc" className="text-fg/60 text-sm mb-2 leading-relaxed">
+            <span className="text-fg/90 font-medium">
               {chatPendingDelete.title || "New Chat"}
             </span>{" "}
             and all its messages will be permanently removed.
           </p>
-          <p className="text-white/55 text-xs mb-6">This cannot be undone.</p>
+          <p className="text-fg/55 text-xs mb-6">This cannot be undone.</p>
           <div className="flex gap-3">
             <button
               type="button"
               data-autofocus
               onClick={() => setChatPendingDelete(null)}
               disabled={isLoadingChats}
-              className="flex-1 py-3 px-4 rounded-xl border border-white/10 hover:bg-white/5 transition-colors font-medium disabled:opacity-50"
+              className="flex-1 py-3 px-4 rounded-xl border border-fg/10 hover:bg-fg/5 transition-colors font-medium disabled:opacity-50"
             >
               Cancel
             </button>
@@ -1267,7 +1267,7 @@ const createNewChat = async () => {
               type="button"
               onClick={confirmDeleteChat}
               disabled={isLoadingChats}
-              className="flex-1 py-3 px-4 rounded-xl bg-red-500 hover:bg-red-600 transition-all font-medium active:scale-[0.98] disabled:opacity-50"
+              className="flex-1 py-3 px-4 rounded-xl bg-red-500 text-white hover:bg-red-600 transition-all font-medium active:scale-[0.98] disabled:opacity-50"
             >
               Delete
             </button>
@@ -1285,14 +1285,14 @@ const createNewChat = async () => {
             <button
               type="button"
               onClick={() => setShowLogoutConfirm(false)}
-              className="p-1 rounded-lg text-white/50 hover:text-white transition-colors"
+              className="p-1 rounded-lg text-fg/50 hover:text-fg transition-colors"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
           <h3 id="logout-title" className="text-xl font-bold mb-2">Sign out?</h3>
-          <p id="logout-desc" className="text-white/60 text-sm mb-6 leading-relaxed">
+          <p id="logout-desc" className="text-fg/60 text-sm mb-6 leading-relaxed">
             You&apos;ll be signed out. Your chats are saved and will be here when you sign back in.
           </p>
           <div className="flex gap-3">
@@ -1300,14 +1300,14 @@ const createNewChat = async () => {
               type="button"
               data-autofocus
               onClick={() => setShowLogoutConfirm(false)}
-              className="flex-1 py-3 px-4 rounded-xl border border-white/10 hover:bg-white/5 transition-colors font-medium"
+              className="flex-1 py-3 px-4 rounded-xl border border-fg/10 hover:bg-fg/5 transition-colors font-medium"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="flex-1 py-3 px-4 rounded-xl bg-red-500 hover:bg-red-600 transition-all font-medium active:scale-[0.98]"
+              className="flex-1 py-3 px-4 rounded-xl bg-red-500 text-white hover:bg-red-600 transition-all font-medium active:scale-[0.98]"
             >
               Sign Out
             </button>
@@ -1318,19 +1318,19 @@ const createNewChat = async () => {
       {/* Sidebar */}
       <aside
         inert={!sidebarOpen}
-        className={`${sidebarOpen ? "translate-x-0 md:ml-0" : "-translate-x-full md:translate-x-0 md:-ml-80"} w-80 max-w-[85vw] fixed md:relative inset-y-0 left-0 z-40 md:z-auto shrink-0 overflow-hidden transition-[margin,transform] duration-300 ease-in-out bg-[#121212] md:bg-white/5 border-r border-white/10 backdrop-blur-xl flex flex-col`}
+        className={`${sidebarOpen ? "translate-x-0 md:ml-0" : "-translate-x-full md:translate-x-0 md:-ml-80"} w-80 max-w-[85vw] fixed md:relative inset-y-0 left-0 z-40 md:z-auto shrink-0 overflow-hidden transition-[margin,transform] duration-300 ease-in-out bg-sidebar md:bg-fg/5 border-r border-fg/10 backdrop-blur-xl flex flex-col`}
       >
-        <div className="p-6 border-b border-white/10">
+        <div className="p-6 border-b border-fg/10">
           {/* Sidebar brand header */}
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-2 rounded-lg bg-blue-600">
+            <div className="p-2 rounded-lg bg-blue-600 text-white">
               <MessageSquare className="w-6 h-6" />
             </div>
             <h1 className="min-w-0 flex-1 truncate text-xl font-bold tracking-tight">{APP_NAME}</h1>
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
-              className="p-2 rounded-lg text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+              className="p-2 rounded-lg text-fg/40 hover:text-fg hover:bg-fg/10 transition-colors"
               title="Close sidebar"
               aria-label="Close sidebar"
             >
@@ -1339,7 +1339,7 @@ const createNewChat = async () => {
           </div>
 
           {canManageKnowledgeBase && (
-            <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-3 space-y-3">
+            <div className="mt-4 rounded-xl border border-fg/10 bg-fg/5 p-3 space-y-3">
                 <button
                   type="button"
                   onClick={handleIncrementalSync}
@@ -1347,12 +1347,12 @@ const createNewChat = async () => {
                   title="Sync updated Notion pages"
                   className={`w-full flex items-center gap-3 rounded-lg px-3 py-2.5 transition-all disabled:opacity-60 ${
                     isSyncing
-                      ? "bg-white/5 text-white/70"
+                      ? "bg-fg/5 text-fg/70"
                       : syncStatus === "success"
-                        ? "bg-green-500/10 text-green-400"
+                        ? "bg-green-500/10 text-green-400 light:text-green-700"
                         : syncStatus === "error"
-                          ? "bg-red-500/10 text-red-400"
-                          : "hover:bg-white/[0.08] text-white/80 hover:text-white"
+                          ? "bg-red-500/10 text-red-400 light:text-red-600"
+                          : "hover:bg-fg/[0.08] text-fg/80 hover:text-fg"
                   }`}
                 >
                   {isSyncing ? (
@@ -1380,13 +1380,13 @@ const createNewChat = async () => {
                   type="button"
                   onClick={() => setShowFullSyncConfirm(true)}
                   disabled={isSyncing}
-                  className="mt-1.5 w-full text-left px-1 text-xs text-white/55 hover:text-amber-400/90 disabled:opacity-30 transition-colors"
+                  className="mt-1.5 w-full text-left px-1 text-xs text-fg/55 hover:text-amber-400/90 light:hover:text-amber-700 disabled:opacity-30 transition-colors"
                 >
                   Full rebuild (all pages)…
                 </button>
                 <div className="px-1 pt-1">
-                  <p className="text-xs font-medium text-white/55">Last synced</p>
-                  <p className="mt-0.5 text-xs text-white/65 truncate">
+                  <p className="text-xs font-medium text-fg/55">Last synced</p>
+                  <p className="mt-0.5 text-xs text-fg/65 truncate">
                     {formatSyncDisplay(lastSyncedAt)}
                   </p>
                 </div>
@@ -1398,7 +1398,7 @@ const createNewChat = async () => {
           <button
             onClick={createNewChat}
             disabled={isLoadingChats || isLoading}
-            className="w-full mb-3 p-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/[0.08] text-white/80 hover:text-white transition-colors flex items-center justify-center gap-2 text-sm font-semibold disabled:opacity-50"
+            className="w-full mb-3 p-3 rounded-xl border border-fg/10 bg-fg/5 hover:bg-fg/[0.08] text-fg/80 hover:text-fg transition-colors flex items-center justify-center gap-2 text-sm font-semibold disabled:opacity-50"
           >
             <Plus className="w-4 h-4" />
             New Chat
@@ -1406,8 +1406,8 @@ const createNewChat = async () => {
 
           {/* Recent chats header with an All / Today filter */}
           <div className="flex items-center justify-between mb-3 px-2">
-            <span className="text-xs font-semibold uppercase tracking-wider text-white/55">Recent Chats</span>
-            <div role="group" aria-label="Filter chats" className="flex rounded-lg border border-white/10 p-0.5 text-xs font-medium">
+            <span className="text-xs font-semibold uppercase tracking-wider text-fg/55">Recent Chats</span>
+            <div role="group" aria-label="Filter chats" className="flex rounded-lg border border-fg/10 p-0.5 text-xs font-medium">
               {([["All", false], ["Today", true]] as const).map(([label, todayOnly]) => (
                 <button
                   key={label}
@@ -1415,7 +1415,7 @@ const createNewChat = async () => {
                   onClick={() => setShowTodayChatsOnly(todayOnly)}
                   aria-pressed={showTodayChatsOnly === todayOnly}
                   className={`rounded-md px-2.5 py-1 transition-colors ${
-                    showTodayChatsOnly === todayOnly ? "bg-white/10 text-white" : "text-white/50 hover:text-white"
+                    showTodayChatsOnly === todayOnly ? "bg-fg/10 text-fg" : "text-fg/50 hover:text-fg"
                   }`}
                 >
                   {label}
@@ -1431,7 +1431,7 @@ const createNewChat = async () => {
                 className={`group flex items-center gap-1 rounded-lg border transition-colors ${
                   activeSessionId === chat.id
                     ? "bg-blue-600/20 border-blue-500/30"
-                    : "bg-white/5 border-transparent hover:bg-white/[0.08]"
+                    : "bg-fg/5 border-transparent hover:bg-fg/[0.08]"
                 }`}
               >
                 <button
@@ -1444,7 +1444,7 @@ const createNewChat = async () => {
                     closeSidebarOnMobile();
                   }}
                   className={`flex-1 min-w-0 text-left px-3 py-2 text-sm truncate transition-colors ${
-                    activeSessionId === chat.id ? "text-blue-200" : "text-white/55 group-hover:text-white"
+                    activeSessionId === chat.id ? "text-blue-200 light:text-blue-800" : "text-fg/55 group-hover:text-fg"
                   }`}
                 >
                   {chat.title || "New Chat"}
@@ -1453,7 +1453,7 @@ const createNewChat = async () => {
                   type="button"
                   onClick={(e) => requestDeleteChat(chat, e)}
                   disabled={isLoadingChats || isLoading}
-                  className="shrink-0 p-2.5 md:p-2 mr-1 rounded-md text-white/50 hover:text-red-400 hover:bg-red-500/10 opacity-70 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-all disabled:opacity-40"
+                  className="shrink-0 p-2.5 md:p-2 mr-1 rounded-md text-fg/50 hover:text-red-400 light:hover:text-red-600 hover:bg-red-500/10 opacity-70 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-all disabled:opacity-40"
                   title="Delete chat"
                   aria-label={`Delete ${chat.title || "chat"}`}
                 >
@@ -1462,34 +1462,30 @@ const createNewChat = async () => {
               </div>
             ))}
             {!visibleChats.length && (
-              <p className="text-xs text-white/55 px-2">{showTodayChatsOnly ? "No chats today." : "No chats yet."}</p>
+              <p className="text-xs text-fg/55 px-2">{showTodayChatsOnly ? "No chats today." : "No chats yet."}</p>
             )}
           </div>
         </div>
 
-        <div className="mt-auto p-4 border-t border-white/10 space-y-3">
-          <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10">
+        <div className="mt-auto p-4 border-t border-fg/10 space-y-3">
+          <div className="flex items-center gap-3 p-3 rounded-xl bg-fg/5 border border-fg/10">
             {session.user?.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={session.user.image} alt="User" className="w-10 h-10 rounded-full" />
             ) : (
-              <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center font-bold">
+              <div className="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
                 {session.user?.name?.[0]}
               </div>
             )}
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium truncate">{session.user?.name}</p>
-              <p className="text-xs text-white/55 truncate">{session.user?.email}</p>
+              <p className="text-xs text-fg/55 truncate">{session.user?.email}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setShowLogoutConfirm(true)}
-            className={`w-full p-3 rounded-xl flex items-center justify-center gap-2 border transition-colors font-medium text-sm ${
-              theme === "light"
-                ? "border-red-200 bg-red-50 text-red-700 hover:bg-red-100 hover:text-red-800"
-                : "border-red-500/20 bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:text-red-200"
-            }`}
+            className="w-full p-3 rounded-xl flex items-center justify-center gap-2 border transition-colors font-medium text-sm border-red-500/20 bg-red-500/10 text-red-300 hover:bg-red-500/20 hover:text-red-200 light:border-red-200 light:bg-red-50 light:text-red-700 light:hover:bg-red-100 light:hover:text-red-800"
           >
             <LogOut className="w-4 h-4" />
             Log out
@@ -1498,14 +1494,14 @@ const createNewChat = async () => {
       </aside>
 
       {/* Main Chat Area */}
-      <main className="flex-1 flex flex-col relative text-white min-w-0">
+      <main className="flex-1 flex flex-col relative text-fg min-w-0">
         {/* Header — toggle open button shown here only when sidebar is closed */}
-        <header className="h-16 border-b border-white/10 flex items-center gap-2 px-3 sm:gap-3 sm:px-4 bg-[#0a0a0a]/50 backdrop-blur-md z-10">
+        <header className="h-16 border-b border-fg/10 flex items-center gap-2 px-3 sm:gap-3 sm:px-4 bg-app/50 backdrop-blur-md z-10">
           {!sidebarOpen && (
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="p-2 rounded-lg text-white/50 hover:text-white hover:bg-white/10 transition-colors shrink-0"
+              className="p-2 rounded-lg text-fg/50 hover:text-fg hover:bg-fg/10 transition-colors shrink-0"
               title="Open sidebar"
               aria-label="Open sidebar"
             >
@@ -1520,7 +1516,7 @@ const createNewChat = async () => {
               type="button"
               onClick={createNewChat}
               disabled={isLoadingChats || isLoading}
-              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-white/5 px-2.5 sm:px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-50`}
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-fg/10 bg-fg/5 px-2.5 sm:px-3 py-2 text-sm font-medium text-fg/80 transition-colors hover:bg-fg/10 hover:text-fg disabled:opacity-50`}
               title="New Chat"
               aria-label="New Chat"
             >
@@ -1532,7 +1528,7 @@ const createNewChat = async () => {
             <button
               type="button"
               onClick={() => setShareSessionId(activeSessionId)}
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-white/10 bg-transparent px-2.5 sm:px-3 py-2 text-sm font-medium text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-fg/10 bg-transparent px-2.5 sm:px-3 py-2 text-sm font-medium text-fg/75 transition-colors hover:bg-fg/10 hover:text-fg"
               title="Share chat"
               aria-label="Share chat"
             >
@@ -1543,7 +1539,7 @@ const createNewChat = async () => {
           <button
             type="button"
             onClick={toggleTheme}
-            className={`p-2 rounded-lg text-white/50 hover:text-white hover:bg-white/10 transition-colors shrink-0 theme-toggle`}
+            className="p-2 rounded-lg text-fg/50 hover:text-fg hover:bg-fg/10 transition-colors shrink-0"
             title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
           >
@@ -1560,7 +1556,7 @@ const createNewChat = async () => {
           {!chatsReady || isLoadingChats ? (
             <div className="h-full flex flex-col items-center justify-center text-center">
               <Loader2 className="h-8 w-8 animate-spin text-blue-500" />
-              <p className="mt-4 text-sm text-white/55">Loading chat...</p>
+              <p className="mt-4 text-sm text-fg/55">Loading chat...</p>
             </div>
           ) : messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center max-w-xl mx-auto px-4">
@@ -1568,7 +1564,7 @@ const createNewChat = async () => {
                 <Bot className="w-12 h-12 text-blue-500" />
               </div>
               <h3 className="text-2xl font-bold mb-2">How can I help you?</h3>
-              <p className="text-white/60">
+              <p className="text-fg/60">
                 Ask me anything about the content in your Notion database. I can summarize, find details, and answer specific questions.
               </p>
               <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
@@ -1578,7 +1574,7 @@ const createNewChat = async () => {
                     type="button"
                     onClick={() => handleSend(prompt)}
                     disabled={!activeSessionId || isLoading}
-                    className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-sm text-white/75 transition-colors hover:bg-white/[0.08] hover:text-white disabled:opacity-50"
+                    className="rounded-xl border border-fg/10 bg-fg/5 px-4 py-3 text-left text-sm text-fg/75 transition-colors hover:bg-fg/[0.08] hover:text-fg disabled:opacity-50"
                   >
                     {prompt}
                   </button>
@@ -1622,18 +1618,18 @@ const createNewChat = async () => {
                     className={`flex w-full ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                   >
                     {msg.role === "user" && (editingMessageId === msg.id || editingMessageId === `user-${idx}`) ? (
-                      <div className="flex-1 max-w-[90%] sm:max-w-[80%] p-3.5 sm:p-4 rounded-2xl bg-white/10 border border-white/10 rounded-tr-none space-y-3">
+                      <div className="flex-1 max-w-[90%] sm:max-w-[80%] p-3.5 sm:p-4 rounded-2xl bg-fg/10 border border-fg/10 rounded-tr-none space-y-3">
                         <textarea
                           value={editingText}
                           onChange={(e) => setEditingText(e.target.value)}
-                          className="w-full p-3 rounded-xl bg-white/5 border border-white/20 focus:outline-none focus:border-blue-500 text-base sm:text-sm text-white resize-none"
+                          className="w-full p-3 rounded-xl bg-fg/5 border border-fg/20 focus:outline-none focus:border-blue-500 text-base sm:text-sm text-fg resize-none"
                           rows={3}
                         />
                         <div className="flex gap-2 justify-end">
                           <button
                             type="button"
                             onClick={() => setEditingMessageId(null)}
-                            className="px-3 py-1.5 rounded-lg border border-white/10 hover:bg-white/5 text-xs font-semibold text-white/70 transition-colors"
+                            className="px-3 py-1.5 rounded-lg border border-fg/10 hover:bg-fg/5 text-xs font-semibold text-fg/70 transition-colors"
                           >
                             Cancel
                           </button>
@@ -1649,17 +1645,17 @@ const createNewChat = async () => {
                     ) : (
                       <div className={`relative min-w-0 max-w-[94%] sm:max-w-[86%] lg:max-w-[80%] flex flex-col ${msg.role === "user" ? "items-end" : "items-start"}`}>
                         <div className={`min-w-0 max-w-full p-3.5 sm:p-4 rounded-2xl shadow-sm ${msg.role === "user"
-                          ? "bg-white/10 border border-white/10 rounded-tr-none"
+                          ? "bg-fg/10 border border-fg/10 rounded-tr-none"
                           : "bg-blue-600/10 border border-blue-500/10 rounded-tl-none"
                           }`}>
                           {showThinking && thinkingEntry ? (
-                            <div className={`${msg.content.trim() ? "mb-4" : ""} inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-2 text-xs font-medium text-blue-100/80`}>
-                              <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
+                            <div className={`${msg.content.trim() ? "mb-4" : ""} inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-2 text-xs font-medium text-blue-100/80 light:text-blue-900`}>
+                              <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400 light:text-blue-600" />
                               <span>{thinkingLabel}</span>
                             </div>
                           ) : !msg.content.trim() && isPendingBot ? (
-                            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-2 text-xs font-medium text-blue-100/80">
-                              <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
+                            <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-2 text-xs font-medium text-blue-100/80 light:text-blue-900">
+                              <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400 light:text-blue-600" />
                               <span>Generating answer...</span>
                             </div>
                           ) : null}
@@ -1679,14 +1675,14 @@ const createNewChat = async () => {
                             <button
                               type="button"
                               onClick={() => handleCopy(msg.id || `user-${idx}`, msg.content)}
-                              className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
+                              className="p-2.5 sm:p-1.5 rounded-lg text-fg/45 hover:text-fg hover:bg-fg/10 transition-colors relative group"
                             >
                               {copiedMessageId === (msg.id || `user-${idx}`) ? (
-                                <Check className="w-3.5 h-3.5 text-emerald-400" />
+                                <Check className="w-3.5 h-3.5 text-emerald-400 light:text-emerald-600" />
                               ) : (
                                 <Copy className="w-3.5 h-3.5" />
                               )}
-                              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                              <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-elevated border border-fg/10 px-2 py-1 text-xs text-fg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                                 {copiedMessageId === (msg.id || `user-${idx}`) ? "Copied!" : "Copy query"}
                               </span>
                             </button>
@@ -1699,10 +1695,10 @@ const createNewChat = async () => {
                                   setEditingMessageId(msg.id || `user-${idx}`);
                                   setEditingText(msg.content);
                                 }}
-                                className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
+                                className="p-2.5 sm:p-1.5 rounded-lg text-fg/45 hover:text-fg hover:bg-fg/10 transition-colors relative group"
                               >
                                 <Pencil className="w-3.5 h-3.5" />
-                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                                <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-elevated border border-fg/10 px-2 py-1 text-xs text-fg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                                   Edit query
                                 </span>
                               </button>
@@ -1720,14 +1716,14 @@ const createNewChat = async () => {
                       <button
                         type="button"
                         onClick={() => handleCopy(msg.id || `bot-${idx}`, msg.content)}
-                        className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
+                        className="p-2.5 sm:p-1.5 rounded-lg text-fg/45 hover:text-fg hover:bg-fg/10 transition-colors relative group"
                       >
                         {copiedMessageId === (msg.id || `bot-${idx}`) ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <Check className="w-3.5 h-3.5 text-emerald-400 light:text-emerald-600" />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
-                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-elevated border border-fg/10 px-2 py-1 text-xs text-fg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                           {copiedMessageId === (msg.id || `bot-${idx}`) ? "Copied!" : "Copy response"}
                         </span>
                       </button>
@@ -1738,12 +1734,12 @@ const createNewChat = async () => {
                         onClick={() => handleFeedback(msg, msg.feedback === "good" ? null : "good", idx)}
                         className={`p-2.5 sm:p-1.5 rounded-lg transition-colors relative group ${
                           msg.feedback === "good"
-                            ? "text-emerald-400 bg-emerald-500/10"
-                            : "text-white/45 hover:text-white hover:bg-white/10"
+                            ? "text-emerald-400 light:text-emerald-600 bg-emerald-500/10"
+                            : "text-fg/45 hover:text-fg hover:bg-fg/10"
                         }`}
                       >
                         <ThumbsUp className="w-3.5 h-3.5" />
-                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-elevated border border-fg/10 px-2 py-1 text-xs text-fg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                           Good response
                         </span>
                       </button>
@@ -1754,12 +1750,12 @@ const createNewChat = async () => {
                         onClick={() => handleFeedback(msg, msg.feedback === "bad" ? null : "bad", idx)}
                         className={`p-2.5 sm:p-1.5 rounded-lg transition-colors relative group ${
                           msg.feedback === "bad"
-                            ? "text-rose-400 bg-rose-500/10"
-                            : "text-white/45 hover:text-white hover:bg-white/10"
+                            ? "text-rose-400 light:text-rose-600 bg-rose-500/10"
+                            : "text-fg/45 hover:text-fg hover:bg-fg/10"
                         }`}
                       >
                         <ThumbsDown className="w-3.5 h-3.5" />
-                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                        <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-elevated border border-fg/10 px-2 py-1 text-xs text-fg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                           Bad response
                         </span>
                       </button>
@@ -1769,10 +1765,10 @@ const createNewChat = async () => {
                         <button
                           type="button"
                           onClick={() => handleRegenerate(idx)}
-                          className="p-2.5 sm:p-1.5 rounded-lg text-white/45 hover:text-white hover:bg-white/10 transition-colors relative group"
+                          className="p-2.5 sm:p-1.5 rounded-lg text-fg/45 hover:text-fg hover:bg-fg/10 transition-colors relative group"
                         >
                           <RefreshCw className="w-3.5 h-3.5" />
-                          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-[#1a1a1a] border border-white/10 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
+                          <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded bg-elevated border border-fg/10 px-2 py-1 text-xs text-fg opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity whitespace-nowrap z-50 shadow-lg">
                             Regenerate response
                           </span>
                         </button>
@@ -1780,7 +1776,7 @@ const createNewChat = async () => {
                     </div>
                   )}
                   {responseTimestamp && msg.content.trim() && (
-                    <p className="mt-1 px-1 text-xs text-white/55">{responseTimestamp}</p>
+                    <p className="mt-1 px-1 text-xs text-fg/55">{responseTimestamp}</p>
                   )}
                 </div>
               );
@@ -1789,8 +1785,8 @@ const createNewChat = async () => {
           {isLoading && messages[messages.length - 1]?.role === "user" && (
             <div className="mx-auto flex w-full max-w-4xl justify-start">
               <div className="p-3.5 sm:p-4 rounded-2xl bg-blue-600/10 border border-blue-500/10 rounded-tl-none">
-                <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-2 text-xs font-medium text-blue-100/80">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3 py-2 text-xs font-medium text-blue-100/80 light:text-blue-900">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-400 light:text-blue-600" />
                   <span>Searching Notion...</span>
                 </div>
               </div>
@@ -1808,7 +1804,7 @@ const createNewChat = async () => {
             stopConfirmState={stopConfirmState}
             onStopClick={handleStopClick}
           />
-          <p className="mx-auto mt-3 w-full max-w-4xl px-2 text-center text-xs leading-relaxed text-white/55">
+          <p className="mx-auto mt-3 w-full max-w-4xl px-2 text-center text-xs leading-relaxed text-fg/55">
             {APP_NAME} can make mistakes. Check important info.
           </p>
         </div>

@@ -79,7 +79,7 @@ export default function Modal({ onClose, labelledBy, describedBy, children }: Mo
         aria-labelledby={labelledBy}
         aria-describedby={describedBy}
         tabIndex={-1}
-        className="bg-[#1a1a1a] border border-white/10 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200 focus:outline-none"
+        className="bg-elevated border border-fg/10 p-6 sm:p-8 rounded-2xl max-w-sm w-full relative z-10 shadow-2xl animate-in zoom-in-95 duration-200 focus:outline-none"
       >
         {children}
       </div>
