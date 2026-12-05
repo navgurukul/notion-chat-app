@@ -22,7 +22,8 @@
   --app: #f8fafc;
   --sidebar: #f1f5f9;
   --elevated: #ffffff;
-  --fg: #0f172a;
+  /* Black (not slate-900) so text at /55 still reaches 4.5:1 on these backgrounds. */
+  --fg: #000000;
   --code: #e2e8f0;
 }
 

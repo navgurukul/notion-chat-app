@@ -276,7 +276,7 @@ const ChatInputForm = memo(function ChatInputForm({
         disabled={!activeSessionId || isLoadingChats}
         placeholder={isListening ? "Listening… speak now" : activeSessionId ? "Ask anything..." : "Creating chat..."}
         rows={1}
-        className="w-full min-h-[54px] max-h-40 resize-none overflow-hidden bg-transparent py-4 pl-4 pr-24 text-base text-fg placeholder:text-fg/50 focus:outline-none"
+        className="w-full min-h-[54px] max-h-40 resize-none overflow-hidden bg-transparent py-4 pl-4 pr-24 text-base text-fg placeholder:text-fg/55 focus:outline-none"
       />
       {!isLoading && (
         <button
@@ -1415,7 +1415,7 @@ const createNewChat = async () => {
                   onClick={() => setShowTodayChatsOnly(todayOnly)}
                   aria-pressed={showTodayChatsOnly === todayOnly}
                   className={`rounded-md px-2.5 py-1 transition-colors ${
-                    showTodayChatsOnly === todayOnly ? "bg-fg/10 text-fg" : "text-fg/50 hover:text-fg"
+                    showTodayChatsOnly === todayOnly ? "bg-fg/10 text-fg" : "text-fg/55 hover:text-fg"
                   }`}
                 >
                   {label}

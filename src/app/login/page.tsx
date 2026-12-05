@@ -41,7 +41,7 @@ export default function LoginPage() {
 
   if (status === "loading") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#0a0a0a] text-white">
+      <div className="min-h-screen flex items-center justify-center bg-app text-fg">
         <Loader2 className="animate-spin h-10 w-10 text-blue-500" />
       </div>
     );
@@ -57,21 +57,21 @@ export default function LoginPage() {
         : null;
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-[#0a0a0a] text-white p-4">
-      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-app text-fg p-4">
+      <div className="w-full max-w-md p-6 sm:p-8 rounded-2xl bg-fg/5 border border-fg/10 backdrop-blur-xl shadow-2xl">
         <div className="flex flex-col items-center mb-8">
           <div className="p-4 rounded-2xl bg-blue-600 mb-4">
             <MessageSquare className="w-10 h-10 text-white" aria-hidden="true" />
           </div>
           <h1 className="text-3xl font-bold mb-2 text-center">{APP_NAME}</h1>
-          <p className="text-white/60 text-center">
+          <p className="text-fg/60 text-center">
             Sign in with your Google account to start chatting with your Notion
             database.
           </p>
         </div>
 
         {errorMessage && (
-          <p role="alert" className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          <p role="alert" className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200 light:text-red-800">
             {errorMessage}
           </p>
         )}
@@ -80,7 +80,7 @@ export default function LoginPage() {
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: "/login" })}
-            className="w-full py-4 px-6 rounded-xl bg-white text-black font-semibold hover:bg-white/90 transition-all active:scale-[0.98]"
+            className="w-full py-4 px-6 rounded-xl border border-transparent bg-white text-black font-semibold light:border-fg/15 light:hover:bg-slate-50 hover:bg-white/90 transition-all active:scale-[0.98]"
           >
             Sign out
           </button>
@@ -95,7 +95,7 @@ export default function LoginPage() {
                 authError ? { prompt: "select_account" } : undefined,
               )
             }
-            className="w-full py-4 px-6 rounded-xl bg-white text-black font-semibold flex items-center justify-center gap-3 hover:bg-white/90 transition-all active:scale-[0.98]"
+            className="w-full py-4 px-6 rounded-xl border border-transparent bg-white text-black font-semibold light:border-fg/15 light:hover:bg-slate-50 flex items-center justify-center gap-3 hover:bg-white/90 transition-all active:scale-[0.98]"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -119,7 +119,7 @@ export default function LoginPage() {
           </button>
         )}
 
-        <p className="mt-8 text-center text-xs text-white/55">
+        <p className="mt-8 text-center text-xs text-fg/55">
           Only NavGurukul Google accounts can sign in.
         </p>
       </div>

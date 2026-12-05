@@ -18,7 +18,7 @@ function formatMoneyInr(n: number, rate: number) {
 
 function ThinMoneyRow({ usd, rate }: { usd: number; rate: number }) {
   return (
-    <div className="text-xs text-white/60 mt-0.5">
+    <div className="text-xs text-fg/60 mt-0.5">
       <span className="mr-2">INR: {formatMoneyInr(usd, rate)}</span>
     </div>
   );
@@ -280,30 +280,30 @@ export default function CostReportPage() {
 
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
+    <div className="min-h-screen bg-app text-fg">
       <div className="max-w-6xl mx-auto p-4 sm:p-6">
         <div className="mb-6">
           <h1 className="text-3xl font-extrabold">Cost Report (Estimate)</h1>
-          <p className="text-white/60 mt-2 text-sm leading-relaxed">
+          <p className="text-fg/60 mt-2 text-sm leading-relaxed">
             Interactive estimation for model + infra monthly cost. Token estimation uses the repo heuristic
             (token ≈ chars / 4) and average tokens per question.
           </p>
         </div>
 
         {/* Controls */}
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-5 mb-6">
+        <div className="rounded-2xl border border-fg/10 bg-fg/5 p-5 mb-6">
           <h2 className="font-bold text-lg">Inputs</h2>
 
           <div className="mt-4 flex items-center justify-between gap-4 flex-wrap">
             <div>
-              <div className="text-xs text-white/70">LLM usage model</div>
-              <div className="text-sm text-white/85 mt-1">Estimate from stored chat messages: tokens ≈ chars/4</div>
+              <div className="text-xs text-fg/70">LLM usage model</div>
+              <div className="text-sm text-fg/85 mt-1">Estimate from stored chat messages: tokens ≈ chars/4</div>
             </div>
           </div>
 
 
           <div className="mt-4 mb-4 flex flex-col gap-2">
-            <div className="text-sm text-white/70">Cost mode</div>
+            <div className="text-sm text-fg/70">Cost mode</div>
             <div className="flex flex-wrap gap-4">
 
               <label className="flex items-center gap-2 text-sm">
@@ -328,8 +328,8 @@ export default function CostReportPage() {
           </div>
 
           {costMode === "embedding" ? (
-            <label className="rounded-xl bg-black/20 border border-white/10 p-4 mb-4 block">
-              <div className="text-xs text-white/55">
+            <label className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4 mb-4 block">
+              <div className="text-xs text-fg/55">
                 Content to index — one-time, not monthly (tokens)
               </div>
               <div className="mt-1 flex items-center justify-between gap-3">
@@ -345,7 +345,7 @@ export default function CostReportPage() {
                   onChange={(e) => setIndexTokens(Number(e.target.value))}
                 />
               </div>
-              <div className="text-xs text-white/45 mt-1">
+              <div className="text-xs text-fg/55 mt-1">
                 Total size of your Notion content, in tokens. This only recurs when you re-index (new/changed pages).
               </div>
             </label>
@@ -353,8 +353,8 @@ export default function CostReportPage() {
 
           <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
 
-            <label className="rounded-xl bg-black/20 border border-white/10 p-4">
-              <div className="text-xs text-white/55">Users (scroll to adjust)</div>
+            <label className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4">
+              <div className="text-xs text-fg/55">Users (scroll to adjust)</div>
               <div className="mt-1 flex items-center justify-between gap-3">
                 <div className="text-2xl font-bold">{users}</div>
                 <input
@@ -370,8 +370,8 @@ export default function CostReportPage() {
               </div>
             </label>
 
-            <label className="rounded-xl bg-black/20 border border-white/10 p-4">
-              <div className="text-xs text-white/55">Questions per user / day</div>
+            <label className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4">
+              <div className="text-xs text-fg/55">Questions per user / day</div>
               <div className="mt-1 flex items-center justify-between gap-3">
                 <div className="text-2xl font-bold">{questionsPerUserPerDay}</div>
                 <input
@@ -387,14 +387,14 @@ export default function CostReportPage() {
               </div>
             </label>
 
-            <div className="rounded-xl bg-black/20 border border-white/10 p-4">
-              <div className="text-xs text-white/55">Models (select multiple)</div>
+            <div className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4">
+              <div className="text-xs text-fg/55">Models (select multiple)</div>
               <div className="mt-2 flex flex-col gap-2 max-h-52 overflow-y-auto pr-1">
                 {MODELS.map((m) => {
                   const checked = selectedModelIds.includes(m.id);
                   return (
                     <label key={m.id} className="flex items-center justify-between gap-3">
-                      <span className="text-sm text-white/85">{m.id}</span>
+                      <span className="text-sm text-fg/85">{m.id}</span>
                       <input
                         type="checkbox"
                         checked={checked}
@@ -417,7 +417,7 @@ export default function CostReportPage() {
         <div className="mt-5 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-5">
           <div className="flex items-center justify-between gap-4 flex-wrap">
             <div>
-              <div className="text-xs text-white/70">Overall monthly API cost (estimate)</div>
+              <div className="text-xs text-fg/70">Overall monthly API cost (estimate)</div>
           <div className="text-3xl font-extrabold mt-1">
 {(() => {
                   const usd =
@@ -478,20 +478,20 @@ export default function CostReportPage() {
                       <span className="inline-block">{formatMoney(usd)}</span>
                       <ThinMoneyRow usd={usd} rate={usdToInr} />
                       {costMode === "embedding" ? (
-                        <div className="text-sm font-normal text-white/60 mt-2">
+                        <div className="text-sm font-normal text-fg/60 mt-2">
                           + one-time indexing: {formatMoney(oneTimeIndexUsd)}{" "}
-                          <span className="text-white/40">
+                          <span className="text-fg/55">
                             ({formatMoneyInr(oneTimeIndexUsd, usdToInr)}) for ~{fmtNumber(indexTokens)} tokens
                           </span>
                         </div>
                       ) : null}
                       {infraMonthlyUsd > 0 ? (
-                        <div className="text-sm font-normal text-white/60 mt-1">
+                        <div className="text-sm font-normal text-fg/60 mt-1">
                           + infra: {formatMoney(infraMonthlyUsd)}{" "}
-                          <span className="text-white/40">({formatMoneyInr(infraMonthlyUsd, usdToInr)}) /mo</span>
-                          <span className="mx-2 text-white/30">=</span>
-                          <b className="text-white/85">{formatMoney(usd + infraMonthlyUsd)}</b>{" "}
-                          <span className="text-white/40">total/mo</span>
+                          <span className="text-fg/55">({formatMoneyInr(infraMonthlyUsd, usdToInr)}) /mo</span>
+                          <span className="mx-2 text-fg/30">=</span>
+                          <b className="text-fg/85">{formatMoney(usd + infraMonthlyUsd)}</b>{" "}
+                          <span className="text-fg/55">total/mo</span>
                         </div>
                       ) : null}
                     </>
@@ -501,13 +501,13 @@ export default function CostReportPage() {
               </div>
 
             </div>
-            <div className="text-sm text-white/70">
+            <div className="text-sm text-fg/70">
               <div>
                 {costMode === "llm"
                   ? "Sum of selected LLM i/p-o/p costs"
                   : "Recurring: query embeddings only. Indexing (stored content) is separate & one-time."}
               </div>
-              <div className="text-xs text-white/40 mt-1">
+              <div className="text-xs text-fg/55 mt-1">
                 1 USD ≈ ₹{usdToInr.toFixed(2)}{" "}
                 {usdToInrSource === "loading"
                   ? "(loading live rate…)"
@@ -523,38 +523,38 @@ export default function CostReportPage() {
         </div>
 
         {/* Actual usage */}
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-5 mb-6">
+        <div className="rounded-2xl border border-fg/10 bg-fg/5 p-5 mb-6">
           <h2 className="font-bold text-lg">LLM Usage (Actual, till now)</h2>
 
           {llmUsageLoading ? (
-            <div className="mt-3 text-sm text-white/60">Loading usage...</div>
+            <div className="mt-3 text-sm text-fg/60">Loading usage...</div>
           ) : llmUsage ? (
             <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="rounded-xl bg-black/20 border border-white/10 p-4">
-                <div className="text-xs text-white/50">Total questions</div>
+              <div className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4">
+                <div className="text-xs text-fg/55">Total questions</div>
                 <div className="text-2xl font-bold mt-1">{llmUsage.totals.totalUserMessages}</div>
-                <div className="text-xs text-white/60 mt-1">Total answers: {llmUsage.totals.totalBotMessages}</div>
+                <div className="text-xs text-fg/60 mt-1">Total answers: {llmUsage.totals.totalBotMessages}</div>
               </div>
 
-              <div className="rounded-xl bg-black/20 border border-white/10 p-4">
-                <div className="text-xs text-white/50">Estimated tokens</div>
+              <div className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4">
+                <div className="text-xs text-fg/55">Estimated tokens</div>
                 <div className="text-2xl font-bold mt-1">{fmtNumber(llmUsage.totals.totalTokensEst)}</div>
-                <div className="text-xs text-white/60 mt-1">Input {fmtNumber(llmUsage.totals.inputTokensEst)} • Output {fmtNumber(llmUsage.totals.outputTokensEst)}</div>
+                <div className="text-xs text-fg/60 mt-1">Input {fmtNumber(llmUsage.totals.inputTokensEst)} • Output {fmtNumber(llmUsage.totals.outputTokensEst)}</div>
               </div>
 
 
-              <div className="rounded-xl bg-black/20 border border-white/10 p-4">
-                <div className="text-xs text-white/50">Estimated cost so far</div>
+              <div className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4">
+                <div className="text-xs text-fg/55">Estimated cost so far</div>
                 <div className="text-2xl font-bold mt-1">
                   {formatMoney(llmUsage.totals.totalUsdEst)}
                 </div>
                 <ThinMoneyRow usd={llmUsage.totals.totalUsdEst} rate={usdToInr} />
-                <div className="text-xs text-white/60 mt-1">Model priced: {llmUsage.modelId}</div>
+                <div className="text-xs text-fg/60 mt-1">Model priced: {llmUsage.modelId}</div>
 
               </div>
             </div>
           ) : (
-            <div className="mt-3 text-sm text-white/60">
+            <div className="mt-3 text-sm text-fg/60">
               {llmUsageError ?? "No usage data found."}
             </div>
           )}
@@ -563,25 +563,25 @@ export default function CostReportPage() {
             <div className="mt-5">
               <div className="flex items-center justify-between gap-4 flex-wrap">
                 <h3 className="font-semibold">Per-user breakdown</h3>
-                <div className="text-xs text-white/50">Showing top {llmUsage.users.length}</div>
+                <div className="text-xs text-fg/55">Showing top {llmUsage.users.length}</div>
               </div>
 
               <div className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {llmUsage.users.map((u) => (
-                  <div key={u.userId} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <div key={u.userId} className="rounded-2xl border border-fg/10 bg-fg/5 p-4">
                     <div className="flex items-center justify-between gap-3">
                       <div className="min-w-0">
                         <div className="font-bold truncate">{u.name || u.email}</div>
-                        <div className="text-xs text-white/60">Questions: {u.totalUserMessages}</div>
+                        <div className="text-xs text-fg/60">Questions: {u.totalUserMessages}</div>
                       </div>
                       <div className="text-right">
-                        <div className="text-xs text-white/60">Cost</div>
+                        <div className="text-xs text-fg/60">Cost</div>
                         <div className="text-lg font-extrabold">{formatMoney(u.totalUsdEst)}</div>
                         <ThinMoneyRow usd={u.totalUsdEst} rate={usdToInr} />
 
                       </div>
                     </div>
-                    <div className="mt-3 text-xs text-white/60">
+                    <div className="mt-3 text-xs text-fg/60">
                       Input {fmtNumber(u.inputTokensEst)} • Output {fmtNumber(u.outputTokensEst)}
                     </div>
                   </div>
@@ -593,9 +593,9 @@ export default function CostReportPage() {
 
 
         {/* Assumptions */}
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-5 mb-6">
+        <div className="rounded-2xl border border-fg/10 bg-fg/5 p-5 mb-6">
           <h2 className="font-bold text-lg">Assumptions</h2>
-          <ul className="mt-3 text-sm text-white/70 space-y-1 list-disc pl-5">
+          <ul className="mt-3 text-sm text-fg/70 space-y-1 list-disc pl-5">
             <li>Avg prompt tokens/question: {ASSUMPTIONS.avgPromptTokensPerQuestion}</li>
             <li>Avg retrieved context tokens/question: {ASSUMPTIONS.avgRetrievalContextTokensPerQuestion}</li>
             <li>Avg completion tokens/question: {ASSUMPTIONS.avgCompletionTokensPerQuestion}</li>
@@ -604,10 +604,10 @@ export default function CostReportPage() {
             <li>Content indexing is a one-time embedding cost, not monthly — set separately above in Embedding cost mode.</li>
           </ul>
           <div className="mt-4 flex items-center gap-4">
-            <label className="rounded-xl bg-black/20 border border-white/10 p-4 flex-1">
-              <div className="text-xs text-white/55">Infra (EC2 + RDS etc.), monthly USD</div>
+            <label className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4 flex-1">
+              <div className="text-xs text-fg/55">Infra (EC2 + RDS etc.), monthly USD</div>
               <div className="mt-1 flex items-center justify-between gap-3">
-                <span className="text-white/70">$</span>
+                <span className="text-fg/70">$</span>
                 <input
                   aria-label="infraMonthlyUsd"
                   className="w-full bg-transparent text-2xl font-bold outline-none"
@@ -618,7 +618,7 @@ export default function CostReportPage() {
                   onChange={(e) => setInfraMonthlyUsd(Math.max(0, Number(e.target.value) || 0))}
                 />
               </div>
-              <div className="text-xs text-white/45 mt-1">
+              <div className="text-xs text-fg/55 mt-1">
                 Enter your actual monthly hosting bill — this isn't derived from usage, it's added on top of the API cost below.
               </div>
             </label>
@@ -629,7 +629,7 @@ export default function CostReportPage() {
         <div>
           <div className="flex items-center justify-between">
             <h2 className="font-bold text-lg">Per-model breakdown</h2>
-            <div className="text-xs text-white/50">
+            <div className="text-xs text-fg/55">
               Usage: ~{users} users × {questionsPerUserPerDay} questions/day/user
             </div>
           </div>
@@ -638,41 +638,41 @@ export default function CostReportPage() {
             {selectedModels.map((model, idx) => {
               const est = modelEstimates[idx];
               return (
-                <div key={model.id} className="rounded-2xl border border-white/10 bg-white/5 p-5">
+                <div key={model.id} className="rounded-2xl border border-fg/10 bg-fg/5 p-5">
                   <div className="flex items-center justify-between gap-4">
                     <div>
                       <h3 className="text-lg font-bold">{model.label}</h3>
-                      <p className="text-sm text-white/60">~{est.questionsPerDay} questions/day total</p>
+                      <p className="text-sm text-fg/60">~{est.questionsPerDay} questions/day total</p>
                     </div>
 
                   </div>
 
                   <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div className="rounded-xl bg-black/20 border border-white/10 p-4">
-                      <div className="text-xs text-white/50">Monthly tokens</div>
+                    <div className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4">
+                      <div className="text-xs text-fg/55">Monthly tokens</div>
                       <div className="text-2xl font-bold mt-1">{fmtNumber(est.tokensMonthly.totalTokens)}</div>
-                      <div className="text-xs text-white/60 mt-1">
+                      <div className="text-xs text-fg/60 mt-1">
                         Input {fmtNumber(est.tokensMonthly.inputTokens)} • Output {fmtNumber(est.tokensMonthly.outputTokens)}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-black/20 border border-white/10 p-4">
-                      <div className="text-xs text-white/50">Daily tokens</div>
+                    <div className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4">
+                      <div className="text-xs text-fg/55">Daily tokens</div>
                       <div className="text-2xl font-bold mt-1">{fmtNumber(est.tokensDaily.totalTokens)}</div>
-                      <div className="text-xs text-white/60 mt-1">
+                      <div className="text-xs text-fg/60 mt-1">
                         Input {fmtNumber(est.tokensDaily.inputTokens)} • Output {fmtNumber(est.tokensDaily.outputTokens)}
                       </div>
                     </div>
-                    <div className="rounded-xl bg-black/20 border border-white/10 p-4">
-                      <div className="text-xs text-white/50">Yearly tokens</div>
+                    <div className="rounded-xl bg-black/20 light:bg-fg/5 border border-fg/10 p-4">
+                      <div className="text-xs text-fg/55">Yearly tokens</div>
                       <div className="text-2xl font-bold mt-1">{fmtNumber(est.tokensYearly.totalTokens)}</div>
-                      <div className="text-xs text-white/60 mt-1">
+                      <div className="text-xs text-fg/60 mt-1">
                         Input {fmtNumber(est.tokensYearly.inputTokens)} • Output {fmtNumber(est.tokensYearly.outputTokens)}
                       </div>
                     </div>
 
                   </div>
 
-                  <div className="mt-4 text-xs text-white/55">
+                  <div className="mt-4 text-xs text-fg/55">
                     Token inputs (daily): prompt+retrieval {fmtNumber(est.tokensDaily.inputTokens)} • completion {" "}
                     {fmtNumber(est.tokensDaily.outputTokens)}
                   </div>
@@ -683,13 +683,13 @@ export default function CostReportPage() {
           </div>
 
           {selectedModels.length === 0 ? (
-            <div className="mt-6 text-sm text-white/60">Select at least one model.</div>
+            <div className="mt-6 text-sm text-fg/60">Select at least one model.</div>
           ) : null}
         </div>
 
         <div className="mt-8 rounded-2xl border border-amber-500/20 bg-amber-500/5 p-5">
-          <h2 className="font-bold text-lg text-amber-200">Risks & Cost Spike Prevention</h2>
-          <ul className="mt-3 text-sm text-white/75 space-y-2 list-disc pl-5">
+          <h2 className="font-bold text-lg text-amber-200 light:text-amber-800">Risks & Cost Spike Prevention</h2>
+          <ul className="mt-3 text-sm text-fg/75 space-y-2 list-disc pl-5">
             <li>
               <b>Context bloat:</b> retrieved context grows prompt size (input tokens).
               Mitigation: cap context/chunks; lower chunk size/overlap; add top-K limits.
