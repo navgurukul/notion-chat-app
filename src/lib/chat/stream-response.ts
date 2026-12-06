@@ -46,13 +46,13 @@ Rules:
 
 const SQL_SYNTHESIS_DIRECTIVE = `
 ## Synthesis Instructions
-The user is asking to summarize, analyze, or infer a role, job, or status based on a list of tasks/pages from Notion.
+The user is asking to summarize, analyze, or explain information from Notion tasks/pages.
 Rules:
-- Read the list of Notion tasks/pages provided in the context.
-- Analyze the tasks to understand the person's responsibilities (e.g., frontend development, backend APIs, design, QA, project management, etc.).
-- Synthesize a professional, clear explanation of their role and major areas of contribution.
-- Reference specific tasks/projects from the list as evidence for your analysis.
-- Do not just output the raw list of tasks; explain the themes and what they represent.
+- Read the Notion tasks/pages provided in the context.
+- If the question is about a person (their role, job, responsibilities, or what they work on): analyze the tasks to understand their responsibilities (e.g., frontend development, backend APIs, design, QA, project management) and explain their role and major areas of contribution.
+- Otherwise: group the items into themes (by project or area) and explain what is happening in each, including status where it is given.
+- Reference specific tasks/pages from the context as evidence.
+- Do not just output the raw list; explain the themes and what they represent.
 
 `.trimStart();
 
@@ -91,14 +91,17 @@ function buildEnrichedContext(
   queryKind: QueryKind | null,
   message: string,
 ): string {
-  const isSynthesis = /\b(role|job|responsibilit|position|designation|title|summariz|summary|overview|analy[sz]|explain|opinion|think)\b/i.test(message) ||
+  const isSynthesis = /\b(role|job|responsibilit|position|designation|title|summar\w*|overview|analy[sz]|explain|opinion|think)\b/i.test(message) ||
     /\bwhat\s+(?:do|does|did)\s+.*\b(do|handle|manage)\b/i.test(message);
 
   let directive = BASE_DIRECTIVE;
-  if (isSynthesis) {
-    directive = `${SQL_SYNTHESIS_DIRECTIVE}${directive}`;
-  } else if (queryKind && STATUS_KINDS.has(queryKind)) {
+  // Project/status questions keep the project directive even when worded as
+  // "summarize" or "overview", so "summarize the Oscar project" and
+  // "summary of Oscar" are answered the same way.
+  if (queryKind && STATUS_KINDS.has(queryKind)) {
     directive = `${STATUS_SYNTHESIS_DIRECTIVE}${directive}`;
+  } else if (isSynthesis) {
+    directive = `${SQL_SYNTHESIS_DIRECTIVE}${directive}`;
   }
 
   if (isBooleanQuestion(message)) {

@@ -12,7 +12,7 @@ import { buildClarificationAnswer } from "@/lib/chat/clarification";
 import { lazyResolveSqlEntities } from "@/lib/query/entity-resolver";
 
 export function isSynthesisRequest(message: string): boolean {
-  if (/\b(role|job|responsibilit|position|designation|title|summariz|summary|overview|analy[sz]|explain|opinion|think)\b/i.test(message)) {
+  if (/\b(role|job|responsibilit|position|designation|title|summar\w*|overview|analy[sz]|explain|opinion|think)\b/i.test(message)) {
     return true;
   }
   if (/\bwhat\s+(?:do|does|did)\s+.*\b(do|handle|manage)\b/i.test(message)) {
