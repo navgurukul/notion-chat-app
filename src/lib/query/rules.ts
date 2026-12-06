@@ -240,9 +240,64 @@ export function extractCompareTitles(question: string): { a: string; b: string }
   return { a, b };
 }
 
+// ─── Workspace-wide listings ────────────────────────────────────────────────
+// Questions with no person or project in them, answered from structured
+// columns. The patterns are anchored so "tasks in progress for Tamanna" or
+// "latest updates on Oscar" still reach the person/project rules below.
+
+const LIST_LEAD = String.raw`(?:which|what|list|show(?:\s+me)?|get|give(?:\s+me)?|display|tell\s+me)`;
+const ITEM_NOUN = String.raw`(?:tasks?|items?|work\s+items?|tickets?|issues?|pages?|projects?|work)`;
+const STATUS_PHRASE = String.raw`(?:in[\s-]?progress|in[\s-]?development|in\s+dev|ongoing|active|being\s+worked\s+on|done|completed|finished)`;
+
+const STATUS_LIST_PATTERNS = [
+  // "Which tasks are currently in progress?" / "list all tasks in development"
+  new RegExp(String.raw`^${LIST_LEAD}\s+(?:are\s+)?(?:all\s+)?(?:the\s+)?${ITEM_NOUN}\s+(?:are\s+|is\s+)?(?:currently\s+|still\s+|now\s+)?${STATUS_PHRASE}(?:\s+(?:right\s+now|currently|now|in\s+notion))?\s*[?.!]?$`, "i"),
+  // "show in-progress tasks" / "what are the in progress tasks"
+  new RegExp(String.raw`^${LIST_LEAD}\s+(?:are\s+)?(?:all\s+)?(?:the\s+)?(?:currently\s+)?${STATUS_PHRASE}\s+${ITEM_NOUN}(?:\s+(?:right\s+now|currently|now|in\s+notion))?\s*[?.!]?$`, "i"),
+  // "what's in progress?" / "what is currently in development?"
+  new RegExp(String.raw`^(?:what'?s|what\s+is|what\s+are)\s+(?:currently\s+|still\s+)?${STATUS_PHRASE}(?:\s+(?:right\s+now|currently|now))?\s*[?.!]?$`, "i"),
+];
+
+const POLICY_LIST_PATTERN =
+  /^(?:what|which|list|show(?:\s+me)?|get|give(?:\s+me)?|display|are\s+there(?:\s+any)?|do\s+we\s+have(?:\s+any)?)\s+(?:all\s+|any\s+)?(?:the\s+)?(?:(?:company|hr|our|navgurukul|official)\s+)?polic(?:ies|y\s+(?:documents?|docs?|pages?))\b(?!\s+(?:for|of|on|about)\s+\w)[^?]*\??$/i;
+
+const RECENT_UPDATES_PATTERNS = [
+  // "Summarize the latest project updates" / "show recent changes in notion"
+  /^(?:(?:summarize|show(?:\s+me)?|list|give(?:\s+me)?|get|tell\s+me|what\s+are|what's|whats)\s+)?(?:me\s+)?(?:a\s+summary\s+of\s+)?(?:the\s+|all\s+)?(?:latest|recent|newest)\s+(?:project\s+|notion\s+|workspace\s+|team\s+)?(?:updates?|changes?|activity|edits?)(?:\s+(?:in|from|across)\s+(?:notion|the\s+workspace|navgurukul|all\s+projects))?\s*[?.!]?$/i,
+  // "what's new?" / "what is new in notion"
+  /^(?:what'?s|what\s+is)\s+new(?:\s+in\s+(?:notion|the\s+workspace))?\s*[?.!]?$/i,
+  // "which pages were recently updated?"
+  /^(?:what|which|show|list)\s+(?:pages?|tasks?|docs?|documents?)\s+(?:were|have\s+been|got|was)\s+(?:recently\s+)?(?:updated|edited|changed)(?:\s+recently)?\s*[?.!]?$/i,
+  // "recently updated pages"
+  /^(?:show\s+|list\s+)?(?:the\s+)?(?:recently|latest)\s+(?:updated|edited|changed)\s+(?:pages?|tasks?|docs?|documents?)\s*[?.!]?$/i,
+];
+
+function parseWorkspaceListingQuery(question: string): RulesQuery | null {
+  const text = question.trim();
+
+  if (STATUS_LIST_PATTERNS.some((pattern) => pattern.test(text))) {
+    // "in development" / "being worked on" carry no done/active keyword: default to active.
+    const status = parseRequestedStatus(text) ?? "active";
+    return { kind: "status_list", status, raw: question, parserConfidence: 0.95 };
+  }
+
+  if (POLICY_LIST_PATTERN.test(text)) {
+    return { kind: "policy_list", raw: question, parserConfidence: 0.95 };
+  }
+
+  if (RECENT_UPDATES_PATTERNS.some((pattern) => pattern.test(text))) {
+    return { kind: "recent_updates", raw: question, parserConfidence: 0.95 };
+  }
+
+  return null;
+}
+
 function parseQueryByRulesInternal(question: string): RulesQuery {
   const qn = preprocessQuestion(question);
   const q = normalize(qn);
+
+  const workspaceListing = parseWorkspaceListingQuery(qn);
+  if (workspaceListing) return workspaceListing;
 
   const activityQuery = parseActivityQuery(qn, q);
   if (activityQuery) return activityQuery;

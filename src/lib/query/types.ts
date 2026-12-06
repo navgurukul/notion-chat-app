@@ -28,7 +28,16 @@ export type QueryKind =
   | "semantic"
   | "smalltalk"
   | "person_project_membership"
-  | "assignee_project_check";
+  | "assignee_project_check"
+  // The three kinds below come only from regex rules (parseWorkspaceListingQuery)
+  // and are deliberately not offered to the LLM classifier: it picked
+  // policy_list for "What is our remote work policy?" (one named policy).
+  /** Workspace-wide pages filtered by status, e.g. "Which tasks are in progress?" */
+  | "status_list"
+  /** Policy documents in the workspace, e.g. "What policies are documented?" */
+  | "policy_list"
+  /** Most recently edited pages, e.g. "Summarize the latest project updates" */
+  | "recent_updates";
 
 export type QuerySource = "regex" | "llm" | "merged";
 

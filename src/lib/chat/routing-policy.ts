@@ -38,6 +38,12 @@ export const QUERY_KIND_CONFIG: Record<QueryKind, QueryKindConfig> = {
   project_member_breakdown: { lane: "sql-then-rag", trustedWhenSqlHits: true, needsPageTitleOnMiss: false, shouldExpandRag: false },
   person_project_membership: { lane: "sql-then-rag", trustedWhenSqlHits: true, needsPageTitleOnMiss: false, shouldExpandRag: false },
   assignee_project_check: { lane: "sql-then-rag", trustedWhenSqlHits: true, needsPageTitleOnMiss: false, shouldExpandRag: false },
+  // Workspace-wide listings answered from structured columns (status, title,
+  // notion_edited_at). Vector search matches words like "progress" or "latest"
+  // in page titles instead, so a SQL hit must not be replaced by RAG.
+  status_list: { lane: "sql-then-rag", trustedWhenSqlHits: true, needsPageTitleOnMiss: false, shouldExpandRag: false },
+  policy_list: { lane: "sql-then-rag", trustedWhenSqlHits: true, needsPageTitleOnMiss: false, shouldExpandRag: false },
+  recent_updates: { lane: "sql-then-rag", trustedWhenSqlHits: true, needsPageTitleOnMiss: false, shouldExpandRag: false },
 
   // SQL-then-RAG hybrid lane
   status_of: { lane: "sql-then-rag", trustedWhenSqlHits: true, needsPageTitleOnMiss: true, shouldExpandRag: false },

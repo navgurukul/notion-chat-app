@@ -8,7 +8,7 @@ export type SmalltalkType = "greeting" | "thanks" | "bye" | "help" | "identity" 
 const greetingRegex = /^(hi|hello|hey|greetings|good\s+morning|good\s+afternoon|good\s+evening)$/i;
 const thanksRegex = /^(thanks|thank\s+you|ty|thank\s+you\s+so\s+much)$/i;
 const byeRegex = /^(bye|goodbye|see\s+you|talk\s+later|bye\s+now)$/i;
-const helpRegex = /^(help|what\s+can\s+you\s+do|how\s+to\s+use|how\s+do\s+i\s+use\s+this)$/i;
+const helpRegex = /^(help|what\s+can\s+you\s+(?:do|help(?:\s+me)?\s+with)|what\s+can\s+i\s+ask(?:\s+you)?|how\s+can\s+you\s+help(?:\s+me)?|what\s+do\s+you\s+do|how\s+to\s+use|how\s+do\s+i\s+use\s+this)$/i;
 const botIdentityRegex = /^(who\s+are\s+you|what\s+is\s+your\s+name|who\s+created\s+you|are\s+you\s+a\s+bot|what\s+are\s+you)$/i;
 const howAreYouRegex = /^(how\s+are\s+you|how\s+is\s+it\s+going|how's\s+it\s+going|whats\s+up|what's\s+up)$/i;
 
@@ -49,9 +49,7 @@ const SMALLTALK_VARIATIONS: Record<SmalltalkType, string[]> = {
     "Talk later! I’ll be here when you’re ready.",
   ],
   help: [
-    "I can help you find pages, tasks, statuses, owners, or details in NavGurukul's Notion workspace. You can ask questions like:\n- *\"What is the status of Oscar project?\"*\n- *\"What tasks is Mahendra assigned to?\"*\n- *\"Link for Employee Onboarding Hub\"*",
-    "I can help you search our Notion for projects, owners, tasks, and statuses. Try:\n- *\"Who owns the DataPivots project?\"*\n- *\"Tasks assigned to Tamanna\"*\n- *\"Project ETA for Oscar\"*",
-    "Need something from NavGurukul’s Notion? I can fetch links and summarize details. Examples:\n- *\"Link for Employee Onboarding Hub\"*\n- *\"Status of Oscar project\"*\n- *\"Who’s working on Zuvy?\"*",
+    `I can look things up in NavGurukul's synced Notion workspace:\n\n- **Tasks & status** — *"Which tasks are currently in progress?"*, *"What is the status of Oscar?"*\n- **People & ownership** — *"What tasks is Mahendra assigned to?"*, *"Who's working on Zuvy?"*\n- **Documents & policies** — *"What policies are documented in Notion?"*, *"Link for Employee Onboarding Hub"*\n- **Recent activity** — *"Summarize the latest project updates"*\n\nWhat would you like to check?`,
   ],
   identity: [
     "I am your NavGurukul Notion assistant, built to help you navigate and query workplace documentation, projects, and team directories.",
@@ -78,9 +76,6 @@ const SMALLTALK_NAME_VARIATIONS: Partial<Record<SmalltalkType, string[]>> = {
   bye: [
     "Bye {name}! Have a great day — ping me anytime you need Notion details.",
     "Talk later, {name}! I’ll be here when you’re ready.",
-  ],
-  help: [
-    "Sure {name}! I can help you find pages, tasks, owners, or statuses in NavGurukul’s Notion. What should we look up?",
   ],
   identity: [
     "Nice to meet you, {name}! I’m the NavGurukul Notion assistant — I can help with pages, tasks, owners, and project info.",
