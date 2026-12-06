@@ -400,6 +400,37 @@ export async function lookupPageLinkByTitle(
   return `**${row.title || "Untitled"}**\n\n[Open in Notion](${row.url})`;
 }
 
+/**
+ * `AND (...)` clause restricting `notion_pages.status` to the requested stage,
+ * or "" when no stage was asked for.
+ */
+function statusFilterSql(status: ParsedQuery["status"]): string {
+  const normalizedStatusSql = "regexp_replace(lower(trim(coalesce(status, ''))), '[^a-z]+', '', 'g')";
+  // 'done' filter: match standard done values PLUS compound variants like
+  // 'released/ done' → 'releaseddone', 'closed/done' → 'closeddone', etc.
+  // Also match the raw status LIKE '%done%' to catch those compound values
+  // before normalization strips the slash.
+  if (status === "done") {
+    return `AND (
+      ${normalizedStatusSql} IN ('done', 'completed', 'complete', 'finished', 'closed', 'resolved', 'releaseddone', 'closeddone', 'completedbydeveloper')
+      OR lower(trim(coalesce(status, ''))) LIKE '%done%'
+      OR lower(trim(coalesce(status, ''))) LIKE '%complet%'
+      OR lower(trim(coalesce(status, ''))) LIKE '%finish%'
+      OR lower(trim(coalesce(status, ''))) LIKE '%closed%'
+      OR lower(trim(coalesce(status, ''))) LIKE '%resolved%'
+    )`;
+  }
+  if (status === "active") {
+    return `AND (
+      ${normalizedStatusSql} IN ('inprogress', 'indevelopment', 'indev', 'active', 'pending', 'ongoing', 'wip', 'testing', 'uat', 'inreview', 'qa')
+      OR lower(trim(coalesce(status, ''))) LIKE '%in progress%'
+      OR lower(trim(coalesce(status, ''))) LIKE '%in development%'
+      OR lower(trim(coalesce(status, ''))) LIKE '%in dev%'
+    )`;
+  }
+  return "";
+}
+
 function formatListHeader(count: number, label: string) {
   return `## ${count} result(s) — ${label}`;
 }
@@ -1676,6 +1707,154 @@ async function handleProjectList(): Promise<string> {
   return result;
 }
 
+async function handleWorkspaceStatusList(status: NonNullable<ParsedQuery["status"]>): Promise<string> {
+  const statusSql = statusFilterSql(status);
+  const [countRow] = await query<{ total: string }>(
+    `SELECT count(*)::text AS total FROM notion_pages WHERE title IS NOT NULL ${statusSql}`,
+  );
+  const total = Number(countRow?.total ?? 0);
+  const label = status === "done" ? "Done" : "In Progress";
+
+  if (!total) {
+    return `No tasks with status **${label}** found in synced Notion.`;
+  }
+
+  const rows = await query<NotionPageRow & { notion_edited_at?: string | null }>(
+    `
+    SELECT id, title, url, owner, created_by, last_edited_by, doc_type, parent_database_title, status, notion_edited_at::text
+    FROM notion_pages
+    WHERE title IS NOT NULL
+      ${statusSql}
+    ORDER BY notion_edited_at DESC NULLS LAST, title ASC
+    LIMIT ${SQL_RESULT_LIMIT}
+    `,
+  );
+
+  const shown = Math.min(rows.length, SQL_RESULT_LIMIT);
+  const header =
+    total > shown
+      ? `## ${total} task(s) with status ${label} — ${shown} most recently edited`
+      : formatListHeader(total, `task(s) with status ${label}`);
+
+  const list = rows
+    .map((row) => {
+      const edited = row.notion_edited_at ? String(row.notion_edited_at).slice(0, 10) : "";
+      return `- ${formatCompactListItem(row, [edited ? `edited: ${edited}` : ""].filter(Boolean))}`;
+    })
+    .join("\n");
+
+  const footer =
+    total > shown
+      ? `\n\n_Ask about a person or project (e.g. "tasks in progress for Oscar") to narrow this down._`
+      : "";
+  return `${header}\n\n${list}${footer}`;
+}
+
+// A policy document's title names the policy ("Laptop Policy", "Student
+// Policies", "Privacy Policy for Academic Tracker"). Tickets that only mention
+// a policy ("Font Mismatch for 'Privacy Policy'…") have longer titles or start
+// with an action verb, and are left out.
+const POLICY_TITLE_SQL = String.raw`title ~* '^\s*([[:alnum:]&''-]+\s+){0,4}polic(y|ies)(\s+for\s+.{1,40})?\s*$'`;
+const GUIDELINE_TITLE_SQL = String.raw`title ~* '^\s*([[:alnum:]&''-]+\s+){0,3}(sop|handbook|guidelines|code of conduct)(\s+for\s+.{1,40})?\s*$'`;
+// Postgres regex: \y is a word boundary (\b would mean backspace).
+const ACTION_TITLE_SQL = String.raw`title ~* '^\s*(create|creating|working|work|review|read|complete|update|add|fix|fixed|make|draft|write)\y'`;
+
+async function handlePolicyList(): Promise<string> {
+  const rows = await query<NotionPageRow & { is_policy: boolean; content_chars: number }>(
+    `
+    SELECT DISTINCT ON (lower(trim(title)))
+      id, title, url, owner, status, doc_type, parent_database_title,
+      (${POLICY_TITLE_SQL}) AS is_policy,
+      length(coalesce(content, '')) AS content_chars
+    FROM notion_pages
+    WHERE title IS NOT NULL
+      AND (${POLICY_TITLE_SQL} OR ${GUIDELINE_TITLE_SQL})
+      AND NOT (${ACTION_TITLE_SQL})
+    -- Of duplicate titles keep the page with the most content.
+    ORDER BY lower(trim(title)), length(coalesce(content, '')) DESC
+    `,
+  );
+
+  if (!rows.length) {
+    return "No policy documents found in the synced Notion data.";
+  }
+
+  const policies = rows.filter((row) => row.is_policy);
+  const guidelines = rows.filter((row) => !row.is_policy);
+  const renderItem = (row: NotionPageRow & { content_chars: number }) => {
+    const title = row.title!.trim();
+    const link = row.url ? `[**${title}**](${row.url})` : `**${title}**`;
+    const meta = [
+      row.owner?.trim() ? `owner: ${row.owner.trim()}` : "",
+      row.content_chars < 100 ? "_page has little or no content yet_" : "",
+    ].filter(Boolean);
+    return `- ${link}${meta.length ? ` — ${meta.join(" · ")}` : ""}`;
+  };
+
+  let result = `## Policies documented in Notion (${policies.length})\n\n`;
+  result += policies.length
+    ? policies.map(renderItem).join("\n")
+    : "_No pages titled as a policy were found._";
+  if (guidelines.length) {
+    result += `\n\n### Related SOPs, handbooks & guidelines (${guidelines.length})\n\n${guidelines.map(renderItem).join("\n")}`;
+  }
+  result += `\n\n_Ask about one of these (e.g. "what is the reimbursement policy?") for its details._`;
+  return result;
+}
+
+const RECENT_UPDATES_WINDOW_DAYS = 14;
+const RECENT_UPDATES_MIN_ROWS = 5;
+
+async function handleRecentUpdates(): Promise<string> {
+  const select = `
+    SELECT id, title, url, owner, status, doc_type, parent_database_title, content, notion_edited_at::text
+    FROM notion_pages
+    WHERE title IS NOT NULL AND notion_edited_at IS NOT NULL
+  `;
+  let rows = await query<NotionPageRow & { notion_edited_at?: string | null }>(
+    `${select}
+      AND notion_edited_at >= (SELECT max(notion_edited_at) FROM notion_pages) - make_interval(days => $1)
+    ORDER BY notion_edited_at DESC, title ASC
+    LIMIT ${SQL_RESULT_LIMIT}`,
+    [RECENT_UPDATES_WINDOW_DAYS],
+  );
+  let windowNote = `edited in the ${RECENT_UPDATES_WINDOW_DAYS} days before the last sync`;
+
+  // A quiet fortnight should still show something useful.
+  if (rows.length < RECENT_UPDATES_MIN_ROWS) {
+    rows = await query<NotionPageRow & { notion_edited_at?: string | null }>(
+      `${select} ORDER BY notion_edited_at DESC, title ASC LIMIT ${SQL_RESULT_LIMIT}`,
+    );
+    windowNote = "most recently edited";
+  }
+
+  if (!rows.length) {
+    return "No recently edited pages found in the synced Notion data.";
+  }
+
+  // The same page can be synced several times (e.g. copies of a tech doc).
+  const seen = new Set<string>();
+  rows = rows.filter((row) => {
+    const key = (row.title ?? "").trim().toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+
+  const list = rows
+    .map((row) => {
+      const edited = row.notion_edited_at ? String(row.notion_edited_at).slice(0, 10) : "";
+      const area = row.parent_database_title?.trim();
+      return `- ${formatCompactListItem(row, [
+        edited ? `edited: ${edited}` : "",
+        area ? `in: ${area}` : "",
+      ].filter(Boolean))}`;
+    })
+    .join("\n");
+
+  return `## Latest updates in Notion — ${rows.length} page(s) ${windowNote}\n\n${list}`;
+}
+
 async function handleMetadataQueryInner(
   parsed: ParsedQuery,
 ): Promise<string | null> {
@@ -1690,6 +1869,20 @@ async function handleMetadataQueryInner(
   }
   if (parsed.kind === "project_member_breakdown") {
     return handleProjectMemberBreakdown();
+  }
+  if (parsed.kind === "status_list") {
+    // The LLM classifier can pick status_list for "my tasks in progress";
+    // a named person makes it an assignment query.
+    if (parsed.personName?.trim()) {
+      return handleMetadataQueryInner({ ...parsed, kind: "assigned_list", status: parsed.status ?? "active" });
+    }
+    return handleWorkspaceStatusList(parsed.status ?? "active");
+  }
+  if (parsed.kind === "policy_list") {
+    return handlePolicyList();
+  }
+  if (parsed.kind === "recent_updates") {
+    return handleRecentUpdates();
   }
 
   const personRaw = parsed.personName?.trim();
@@ -1797,28 +1990,7 @@ async function handleMetadataQueryInner(
 
     const hasExplicitFilter = !!(parsed.personName || parsed.docTitle);
     const useGlobalDateQuery = !hasExplicitFilter && !!(yearStart && yearEnd);
-    const normalizedStatusSql = "regexp_replace(lower(trim(coalesce(status, ''))), '[^a-z]+', '', 'g')";
-    // 'done' filter: match standard done values PLUS compound variants like
-    // 'released/ done' → 'releaseddone', 'closed/done' → 'closeddone', etc.
-    // Also match the raw status LIKE '%done%' to catch those compound values
-    // before normalization strips the slash.
-    const statusSql = parsed.status === "done"
-      ? `AND (
-          ${normalizedStatusSql} IN ('done', 'completed', 'complete', 'finished', 'closed', 'resolved', 'releaseddone', 'closeddone', 'completedbydeveloper')
-          OR lower(trim(coalesce(status, ''))) LIKE '%done%'
-          OR lower(trim(coalesce(status, ''))) LIKE '%complet%'
-          OR lower(trim(coalesce(status, ''))) LIKE '%finish%'
-          OR lower(trim(coalesce(status, ''))) LIKE '%closed%'
-          OR lower(trim(coalesce(status, ''))) LIKE '%resolved%'
-        )`
-      : parsed.status === "active"
-        ? `AND (
-            ${normalizedStatusSql} IN ('inprogress', 'indevelopment', 'indev', 'active', 'pending', 'ongoing', 'wip', 'testing', 'uat', 'inreview', 'qa')
-            OR lower(trim(coalesce(status, ''))) LIKE '%in progress%'
-            OR lower(trim(coalesce(status, ''))) LIKE '%in development%'
-            OR lower(trim(coalesce(status, ''))) LIKE '%in dev%'
-          )`
-        : "";
+    const statusSql = statusFilterSql(parsed.status);
 
     let rows: (NotionPageRow & { notion_edited_at?: string | null })[] = [];
     let isWorkspace = true;
