@@ -1,0 +1,539 @@
+[
+  {
+    "question": "What is the AI Art Challenge app?",
+    "expectedAnswer": "AI Art Challenge is a gamified AI prompting learning app targeting students aged 16 to 24",
+    "relevantPages": [
+      "AI art challenge"
+    ]
+  },
+  {
+    "question": "What is the bug with View Submissions in Admin?",
+    "expectedAnswer": "In Admin Course Submissions Practice Problems each card always shows the first chapter coding submissions",
+    "relevantPages": [
+      "ADMIN – “View Submissions” Always Shows First Chapter’s Coding Submissions"
+    ]
+  },
+  {
+    "question": "What does Notion Onboarding by Claude contain?",
+    "expectedAnswer": "Contains structured databases for managing employee onboarding and offboarding processes inspired by Horilla HR module",
+    "relevantPages": [
+      "Notion Onboarding by Claude"
+    ]
+  },
+  {
+    "question": "What are the STT options compared for journals?",
+    "expectedAnswer": "Recommends Whisper when journals are long and accuracy matters, and Google STT for simple web usage",
+    "relevantPages": [
+      "Create mvp with STT"
+    ]
+  },
+  {
+    "question": "Who owns the task for Role Based Routing?",
+    "expectedAnswer": "Tamanna is the owner of Role Based Routing task",
+    "relevantPages": [
+      "Role Based Routing (FE)"
+    ]
+  },
+  {
+    "question": "What is the policy for Leave Allocation Automation?",
+    "expectedAnswer": "Automated leave allocation triggers when a new employee's data is fully populated on the PnC source sheet",
+    "relevantPages": [
+      "Leave Allocation Automation"
+    ]
+  },
+  {
+    "question": "Who is working on student batch reassignment API refactor?",
+    "expectedAnswer": "Ujala Ujala is the assigned owner for refactoring the student batch reassignment API to use a custom hook",
+    "relevantPages": [
+      "Refactor student batch reassignment API to use a custom hook"
+    ],
+    "mustContain": [
+      "Ujala"
+    ],
+    "mustNotContain": [
+      "Poonam",
+      "Nikita",
+      "Chhaya"
+    ]
+  },
+  {
+    "question": "What is the Sound system Ella ticket about?",
+    "expectedAnswer": "Contains V1 sound research document link and zip file instructions for sound effects",
+    "relevantPages": [
+      "Sound system: Ella"
+    ],
+    "mustContain": [
+      "sound"
+    ],
+    "mustNotContain": [
+      "Garden",
+      "Postgres",
+      "Supabase"
+    ]
+  },
+  {
+    "question": "What are the sub-tasks for Article Component Fixes?",
+    "expectedAnswer": "Fix PDF upload status size, fix delete/cancel functionality, and display only PDF name",
+    "relevantPages": [
+      "Article Component Fixes"
+    ]
+  },
+  {
+    "question": "Who owns the task for Admin Side Calendar Module?",
+    "expectedAnswer": "Ujala Ujala is the owner of Admin Side Calendar Module ticket",
+    "relevantPages": [
+      "Admin Side - Calendar Module (UI Implementation & API Integration)"
+    ]
+  },
+  {
+    "question": "What is the issue with full-page loading screen on web?",
+    "expectedAnswer": "Chhaya Verma is assigned to the bug where full-page loading screen hides the layout while switching tabs",
+    "relevantPages": [
+      "Web - Full-page loading screen hides the entire layout while switching tabs"
+    ]
+  },
+  {
+    "question": "What is documented in the Career Listing Page?",
+    "expectedAnswer": "Design documentation for the career listing page that sits between the homepage CTA and career detail page",
+    "relevantPages": [
+      "Career Listing Page"
+    ]
+  },
+  {
+    "question": "What is required in the Admin Side Sessions Module?",
+    "expectedAnswer": "Implements Sessions section under Mentor module accessible via Navbar Mentors dropdown Sessions",
+    "relevantPages": [
+      "Admin Side– Sessions Module (UI Implementation & API Integration)"
+    ]
+  },
+  {
+    "question": "What is described in the WISE RFP document?",
+    "expectedAnswer": "Executive summary covering digital literacy work with WEP and value proposition",
+    "relevantPages": [
+      "WISE RFP"
+    ]
+  },
+  {
+    "question": "What is the feature request for Add Policy Notes in New Leave Request Modal?",
+    "expectedAnswer": "Shows an inline policy note box below Leave Type dropdown when a leave type with policy note is selected",
+    "relevantPages": [
+      "Add Policy Notes in New Leave Request Modal"
+    ]
+  },
+  {
+    "question": "What was decided about hiding the Location/Map fields on the input form?",
+    "expectedAnswer": "The Location/Map fields should be hidden but not deleted, since they might be needed in the future",
+    "relevantPages": [
+      "Hide Location/Map fields on input form for now. Do Not Delete."
+    ]
+  },
+  {
+    "question": "What was the bug with data submission before 7 AM?",
+    "expectedAnswer": "Anshumali reported that data filled before 7 AM the next day was not allowed to be submitted, even though it should be allowed until 7 AM",
+    "relevantPages": [
+      "Data submission restricted before 7 AM (next day)"
+    ]
+  },
+  {
+    "question": "Who is responsible for the Zoom settings persistence issue and what was implemented?",
+    "expectedAnswer": "Saksham Chauhan, Aniket Dutta, and Poonam Bagh own this task, and the Zoom Waiting Room has been disabled for meeting hosts so authorized participants can join directly",
+    "relevantPages": [
+      "Even after configuring the Zoom meeting settings such as enabling participants to join, disabling the join/leave notification sound, and turning off annotations, these settings are not being retained for new Zoom sessions. Every time a new class session is started, we have to manually reconfigure the same settings. Could these settings be made persistent so that once they are configured, they are automatically applied to all future Zoom sessions?"
+    ]
+  },
+  {
+    "question": "Who should integrate the resume-matching AI prompts into the backend, and which endpoints?",
+    "expectedAnswer": "Aadarsh should integrate the prompts into the /ai/parse-resume and /ai/match-jd backend API endpoints",
+    "relevantPages": [
+      "Resume Buddy V2 research"
+    ]
+  },
+  {
+    "question": "What does the Zoe AI click-to-navigate feature do when a user clicks a feedback card?",
+    "expectedAnswer": "Clicking an AI feedback card moves the user to the exact form field needing correction, highlighting it with a glowing emerald border",
+    "relevantPages": [
+      "Resume Buddy V2 research"
+    ]
+  },
+  {
+    "question": "What does the Ella Garden Progress System implementation plan document contain?",
+    "expectedAnswer": "It contains the complete technical specifications, database schemas, API details, and core progression logic for the level-aware Garden Progress System",
+    "relevantPages": [
+      "Implementation Plan - Gamified Garden Progress System"
+    ],
+    "mustContain": [
+      "Garden",
+      "progress"
+    ],
+    "mustNotContain": [
+      "sound system",
+      "Postgres",
+      "Supabase"
+    ]
+  },
+  {
+    "question": "What concern was raised in the 17th April 2026 proposal about the employee database?",
+    "expectedAnswer": "The proposal raises concern that Google Sheets and Apps Script are still being used to maintain the main employee database, and argues the company has outgrown this approach",
+    "relevantPages": [
+      "17th April 2026 Proposal"
+    ]
+  },
+  {
+    "question": "Can a Super Admin raise a comp-off request for themselves?",
+    "expectedAnswer": "A Super Admin raising a comp-off request for themselves is blocked; they can only raise it for other employees",
+    "relevantPages": [
+      "SAnA can raise comp-off requests and perform admin actions related to timesheets,leaves for other SAnA but not themselves"
+    ],
+    "mustContain": [
+      "Super Admin",
+      "other employees"
+    ],
+    "mustNotContain": [
+      "manager",
+      "reportee"
+    ]
+  },
+  {
+    "question": "Why was the dual progress indicator removed from the Quiz Page redesign?",
+    "expectedAnswer": "The dots were removed because two progress indicators showing the same information created visual noise without adding value; the bar alone was sufficient",
+    "relevantPages": [
+      "Quiz Page"
+    ],
+    "mustContain": [
+      "visual noise"
+    ],
+    "mustNotContain": [
+      "Still Exploring",
+      "stream selection"
+    ]
+  },
+  {
+    "question": "Where in the quiz flow is the stream selection screen now placed?",
+    "expectedAnswer": "Stream selection now appears on a dedicated screen after the 10th question and before the results page, instead of in a post-signup form",
+    "relevantPages": [
+      "Quiz Page"
+    ]
+  },
+  {
+    "question": "What route does the Admin Side Sessions Module use?",
+    "expectedAnswer": "The route is /admin/mentorsDashboard/sessions, owned by Ujala Ujala",
+    "relevantPages": [
+      "Admin Side– Sessions Module (UI Implementation & API Integration)"
+    ]
+  },
+  {
+    "question": "Should Ella stay on self-hosted EC2 Postgres or migrate to Supabase?",
+    "expectedAnswer": "Recommendation is to stay on EC2 self-hosted Postgres because sub-1ms local loopback is critical for real-time voice turns, while Supabase would add 150ms+ per exchange",
+    "relevantPages": [
+      "Sprint 1: May 27 – June 6 (Database, Contracts & API Client)"
+    ],
+    "mustContain": [
+      "EC2",
+      "Postgres"
+    ],
+    "mustNotContain": [
+      "Garden Progress",
+      "sound system"
+    ]
+  },
+  {
+    "question": "What is the critical DB fix needed in /llm/conversation-turn regardless of database choice?",
+    "expectedAnswer": "The DB session must be closed before awaiting the LLM response, not after, otherwise 100 concurrent users will exhaust the connection pool while waiting for Gemini or OpenAI",
+    "relevantPages": [
+      "Sprint 1: May 27 – June 6 (Database, Contracts & API Client)"
+    ]
+  },
+  {
+    "question": "Why was stream selection moved to a separate screen instead of asking post-signup?",
+    "expectedAnswer": "Asking stream post-signup meant results were shown unfiltered first; asking it right before results lets the filter be applied before the student sees their personalised list",
+    "relevantPages": [
+      "Quiz Page"
+    ]
+  },
+  {
+    "question": "What happens when a student selects \"Still Exploring\" on the stream screen?",
+    "expectedAnswer": "Selecting Still Exploring does not show all-stream results; the student's quiz answers are used to infer their strongest interest direction and results are filtered accordingly",
+    "relevantPages": [
+      "Quiz Page"
+    ]
+  },
+  {
+    "question": "What market gap does the Create with AI concept note identify?",
+    "expectedAnswer": "Existing platforms like Duolingo are built for urban environments and don't serve the target persona of 12-16 year olds in rural or semi-urban areas well",
+    "relevantPages": [
+      "Create with AI - Concept Note"
+    ]
+  },
+  {
+    "question": "What does the Garden Progress System's GET /users/me/garden endpoint do?",
+    "expectedAnswer": "It exposes a single read endpoint that translates the database progress arrays into a pre-calculated layout structure for the client, requiring a Bearer JWT access token",
+    "relevantPages": [
+      "Implementation Plan - Gamified Garden Progress System"
+    ]
+  },
+  {
+    "question": "What's the current status of the 2Factor Bulk SMS service setup?",
+    "expectedAnswer": "It is on hold, currently running on 200 free sample credits, and next step is to confirm testing and approve purchase of SMS credits",
+    "relevantPages": [
+      "2Factor Bulk SMS Service Setup"
+    ]
+  },
+  {
+    "question": "How does the Daily Activity Tracker's Google OAuth login flow work?",
+    "expectedAnswer": "User clicks Login with Google, authenticates, Google returns an id_token which is decoded to check the email domain, and only org-domain emails are allowed through before the user role is fetched and they're redirected to a role-based dashboard",
+    "relevantPages": [
+      "Tech Documentation and Overview"
+    ]
+  },
+  {
+    "question": "What is the bug with duplicate student emails in Admin?",
+    "expectedAnswer": "The system allows admins to manually add a student with an email that's already used in the same course, creating duplicate records instead of blocking it with a validation error",
+    "relevantPages": [
+      "🧑‍💻 ADMIN – Duplicate student emails can be added manually"
+    ]
+  },
+  {
+    "question": "What is the bug with the 'Coding Problem' label under Quiz chapters?",
+    "expectedAnswer": "The label under a Quiz chapter incorrectly shows Coding Problem instead of Quiz, owned by Nikita Verma",
+    "relevantPages": [
+      "ADMIN - Incorrect Label “Coding Problem” Displayed Under Quiz Chapter"
+    ],
+    "mustContain": [
+      "Nikita",
+      "Quiz"
+    ],
+    "mustNotContain": [
+      "Poonam",
+      "Ujala",
+      "Chhaya"
+    ]
+  },
+  {
+    "question": "What are the system default working days and holidays proposed in NavTrack V2?",
+    "expectedAnswer": "Working days are Mon-Fri plus 1st, 3rd, 5th Saturdays, national holidays are Jan 26, Aug 15, Oct 2, Dec 31, grace reset is on the 26th at 10 AM, and the salary cycle runs 26th to 25th",
+    "relevantPages": [
+      "NavTrack V2 Priorities list"
+    ]
+  },
+  {
+    "question": "Why does Rocket Journal matter as a competitor to watch?",
+    "expectedAnswer": "Rocket Journal has Rant Mode, Reflect Mode, and Scribble Mode, matching the exact three modes planned, and is Indian-founded, voice-first, and AI-powered",
+    "relevantPages": [
+      "🔍 Competitive Research — Wysa, Calmi, Day One, AudioDiary + Android-Focused Apps"
+    ]
+  },
+  {
+    "question": "What pain points did Suhani report about her learning experience?",
+    "expectedAnswer": "She faces language barriers since instructor Akhil Sharma conducts sessions in Hindi, and technical issues where assessments become unavailable and submission tracking fails",
+    "relevantPages": [
+      "Libersha"
+    ]
+  },
+  {
+    "question": "What key issues did student interviews reveal about the support system?",
+    "expectedAnswer": "The instructor-to-student ratio creates unsustainable support demands, students can't get timely doubt resolution, and it's hard to find exact topics when revising recordings",
+    "relevantPages": [
+      "Conduct Student Interviews to understand existing behaviour & challenges"
+    ]
+  },
+  {
+    "question": "What is the bug with LWP (Leave Without Pay) balance?",
+    "expectedAnswer": "After an LWP request is approved, the balance is not reduced, letting users apply more LWP than their allocated balance and causing incorrect payroll calculations",
+    "relevantPages": [
+      "LWP Balance Not Reduced After Leave Approval"
+    ]
+  },
+  {
+    "question": "What link types does the assignment chapter input box need to accept?",
+    "expectedAnswer": "It must accept URLs from Google Drive, Google Docs, Google Sheets, and GitHub, and show a clear error for unsupported links",
+    "relevantPages": [
+      "Assignment Chapter issue"
+    ]
+  },
+  {
+    "question": "What happens to a student with 0% profile completion who clicks profile completion?",
+    "expectedAnswer": "They are redirected to a Profile Not Found page instead of the Profile page, permanently blocking them from completing their profile, owned by Nikita Verma",
+    "relevantPages": [
+      "Students with 0% profile completion are redirected to \"Profile Not Found\" instead of the Profile page"
+    ]
+  },
+  {
+    "question": "What is a Chapter in the Zuvy LMS hierarchy?",
+    "expectedAnswer": "A Chapter is a single piece of content inside a Module — video, article, quiz, coding problem, assignment, or project — and Chapters appear in linear order under their parent Module",
+    "relevantPages": [
+      "Platform SOP for admin side - for ops"
+    ]
+  },
+  {
+    "question": "What is the actual cause of the generic course save error?",
+    "expectedAnswer": "The network tab reveals the real error is 'duration must be a number conforming to the specified constraints,' but this backend validation message isn't surfaced to the admin",
+    "relevantPages": [
+      "ADMIN - Course Save Error Shows Generic Message"
+    ]
+  },
+  {
+    "question": "Why doesn't the Career Identity card show a match percentage?",
+    "expectedAnswer": "Match percentage was removed because it belongs on career match cards where it relates to specific options; on the identity card it was a number without context",
+    "relevantPages": [
+      "Dashboard for returning user"
+    ]
+  },
+  {
+    "question": "What dependencies are needed for LinkedIn profile auto-fill integration?",
+    "expectedAnswer": "Access to the required LinkedIn APIs, completing the LinkedIn developer application/setup process, and configuring authentication and permissions",
+    "relevantPages": [
+      "Integrate LinkedIn Profile Auto-Fill Using LinkedIn API"
+    ]
+  },
+  {
+    "question": "What is the RBAC bug with active role after page refresh?",
+    "expectedAnswer": "The active role resets to Admin after a page refresh instead of staying on the last selected role, owned by Poonam Bagh",
+    "relevantPages": [
+      "RBAC - Active Role Resets to Admin After Page Refresh (Frontend)"
+    ],
+    "mustContain": [
+      "Poonam",
+      "refresh"
+    ],
+    "mustNotContain": [
+      "Nikita",
+      "Ujala",
+      "Chhaya"
+    ]
+  },
+  {
+    "question": "What controls whether a course has one-on-one mentorship access enabled?",
+    "expectedAnswer": "A Super Admin toggle in each course's settings controls mentorship access; turning it on lets all enrolled learners book sessions, turning it off blocks them",
+    "relevantPages": [
+      "Mentor Profile, Scrutiny & other restrictions"
+    ]
+  },
+  {
+    "question": "What does the Comp-Off Section visibility depend on for a manager?",
+    "expectedAnswer": "The Comp-Off section should be visible if the user is listed as a manager with at least one reportee in the PnC sheet, and hidden if they have no reportees",
+    "relevantPages": [
+      "Comp-Off Section Not Visible for User Listed as Manager in PnC Sheet"
+    ],
+    "mustContain": [
+      "manager",
+      "reportee"
+    ],
+    "mustNotContain": [
+      "Super Admin",
+      "self-request"
+    ]
+  },
+  {
+    "question": "Give me a quick overview of the AI Art Challenge.",
+    "expectedAnswer": "It is a gamified app that teaches AI prompting to students aged 16 to 24.",
+    "relevantPages": [
+      "AI art challenge"
+    ]
+  },
+  {
+    "question": "Who is assigned to fix the student batch reassignment API?",
+    "expectedAnswer": "Ujala Ujala is assigned to refactor the student batch reassignment API to use a custom hook.",
+    "relevantPages": [
+      "Refactor student batch reassignment API to use a custom hook"
+    ]
+  },
+  {
+    "question": "In the Admin submissions bug, what does each card show?",
+    "expectedAnswer": "Each card always shows the first chapter's coding submissions.",
+    "relevantPages": [
+      "ADMIN – “View Submissions” Always Shows First Chapter’s Coding Submissions"
+    ]
+  },
+  {
+    "question": "Which speech-to-text tool is recommended for long journal entries?",
+    "expectedAnswer": "Whisper is recommended when journal entries are long and accuracy matters.",
+    "relevantPages": [
+      "Create mvp with STT"
+    ]
+  },
+  {
+    "question": "What should happen to the Location and Map fields?",
+    "expectedAnswer": "Hide the fields for now, but do not delete them because they may be needed later.",
+    "relevantPages": [
+      "Hide Location/Map fields on input form for now. Do Not Delete."
+    ]
+  },
+  {
+    "question": "For the Quiz Page, when does stream selection happen?",
+    "expectedAnswer": "It appears on a separate screen after the 10th question and before the results page.",
+    "relevantPages": [
+      "Quiz Page"
+    ]
+  },
+  {
+    "question": "What happens if a student chooses “Still Exploring” on the stream screen?",
+    "expectedAnswer": "The system uses the student's quiz answers to infer their strongest interest and filters the results accordingly.",
+    "relevantPages": [
+      "Quiz Page"
+    ]
+  },
+  {
+    "question": "Should Ella move from EC2 Postgres to Supabase?",
+    "expectedAnswer": "The recommendation is to stay on EC2 self-hosted Postgres because local loopback latency is important for real-time voice turns.",
+    "relevantPages": [
+      "Sprint 1: May 27 – June 6 (Database, Contracts & API Client)"
+    ]
+  },
+  {
+    "question": "What is the main concern in the April 17, 2026 proposal?",
+    "expectedAnswer": "It says Google Sheets and Apps Script are still being used for the main employee database and that this approach no longer fits the company's needs.",
+    "relevantPages": [
+      "17th April 2026 Proposal"
+    ]
+  },
+  {
+    "question": "Can a Super Admin request comp-off for themselves?",
+    "expectedAnswer": "No. A Super Admin can raise a comp-off request for other employees, but not for themselves.",
+    "relevantPages": [
+      "SAnA can raise comp-off requests and perform admin actions related to timesheets,leaves for other SAnA but not themselves"
+    ]
+  },
+  {
+    "question": "What change was made to the Zoom settings task?",
+    "expectedAnswer": "The Zoom Waiting Room was disabled for meeting hosts so authorized participants can join directly.",
+    "relevantPages": [
+      "Even after configuring the Zoom meeting settings such as enabling participants to join, disabling the join/leave notification sound, and turning off annotations, these settings are not being retained for new Zoom sessions. Every time a new class session is started, we have to manually reconfigure the same settings. Could these settings be made persistent so that once they are configured, they are automatically applied to all future Zoom sessions?"
+    ]
+  },
+  {
+    "question": "Compare the Admin Side Sessions Module and the Admin Side Calendar Module",
+    "expectedAnswer": "The Sessions Module is under Mentor > Sessions at /admin/mentorsDashboard/sessions; the Calendar Module is a separate admin module for calendar UI implementation and API integration.",
+    "relevantPages": [
+      "Admin Side– Sessions Module (UI Implementation & API Integration)",
+      "Admin Side - Calendar Module (UI Implementation & API Integration)"
+    ],
+    "mustContain": [
+      "Sessions Module",
+      "Calendar Module"
+    ]
+  },
+  {
+    "question": "And what is the bug exactly?",
+    "expectedAnswer": "The active role resets to Admin after a page refresh instead of staying on the last selected role.",
+    "relevantPages": [
+      "RBAC - Active Role Resets to Admin After Page Refresh (Frontend)"
+    ],
+    "mustContain": [
+      "refresh"
+    ],
+    "mustNotContain": [
+      "Nikita",
+      "Ujala"
+    ],
+    "history": [
+      {
+        "role": "user",
+        "content": "Who owns the RBAC active role bug?"
+      },
+      {
+        "role": "bot",
+        "content": "Poonam Bagh owns the RBAC active role bug."
+      }
+    ]
+  }
+]

@@ -1,20 +1,105 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* `light:` applies a class only in light theme, for accent colours that need a
+   darker shade on a light background (e.g. text-red-300 light:text-red-700). */
+@custom-variant light (&:where(.light, .light *));
+
+/* Theme tokens. Dark is the default; <html class="light"> switches to light.
+   Neutrals use one `fg` colour at different opacities (text-fg/60, bg-fg/5,
+   border-fg/10) so the visual hierarchy is the same in both themes. */
 :root {
-  --background: #0a0a0a;
-  --foreground: #ffffff;
+  color-scheme: dark;
+  --app: #0a0a0a;
+  --sidebar: #121212;
+  --elevated: #1a1a1a;
+  --fg: #ffffff;
+  --code: rgb(2 6 23 / 70%);
+}
+
+:root.light {
+  color-scheme: light;
+  --app: #f8fafc;
+  --sidebar: #f1f5f9;
+  --elevated: #ffffff;
+  /* Black (not slate-900) so text at /55 still reaches 4.5:1 on these backgrounds. */
+  --fg: #000000;
+  --code: #e2e8f0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-app: var(--app);
+  --color-sidebar: var(--sidebar);
+  --color-elevated: var(--elevated);
+  --color-fg: var(--fg);
+  --color-code: var(--code);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--app);
+  color: var(--fg);
+}
+
+/* Markdown colours for both themes, derived from the --fg / --code tokens. */
+.chat-answer {
+  --tw-prose-body: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-headings: var(--fg);
+  --tw-prose-lead: color-mix(in oklab, var(--fg) 75%, transparent);
+  --tw-prose-links: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-bold: var(--fg);
+  --tw-prose-counters: color-mix(in oklab, var(--fg) 55%, transparent);
+  --tw-prose-bullets: color-mix(in oklab, var(--fg) 45%, transparent);
+  --tw-prose-hr: color-mix(in oklab, var(--fg) 15%, transparent);
+  --tw-prose-quotes: color-mix(in oklab, var(--fg) 75%, transparent);
+  --tw-prose-quote-borders: color-mix(in oklab, var(--fg) 30%, transparent);
+  --tw-prose-captions: color-mix(in oklab, var(--fg) 55%, transparent);
+  --tw-prose-code: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-pre-code: color-mix(in oklab, var(--fg) 85%, transparent);
+  --tw-prose-pre-bg: var(--code);
+  --tw-prose-th-borders: color-mix(in oklab, var(--fg) 15%, transparent);
+  --tw-prose-td-borders: color-mix(in oklab, var(--fg) 10%, transparent);
+}
+
+.chat-answer {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.chat-answer pre,
+.chat-answer code {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Columns shrink only down to their longest word; wider tables scroll
+   inside the overflow-x-auto wrapper instead of squashing columns. */
+.chat-answer table {
+  table-layout: auto;
+}
+
+.chat-answer th,
+.chat-answer td,
+.chat-answer :is(th, td) :where(p, a, strong, em, code) {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* Keep long URLs, IDs, and generated config values inside the chat bubble. */
+.chat-answer,
+.chat-answer :where(p, li, a, strong, em, td, th) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.chat-answer :where(pre) {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.chat-answer :where(:not(pre) > code) {
+  overflow-wrap: anywhere;
+  white-space: break-spaces;
 }

@@ -1,0 +1,121 @@
+import type { Metadata } from "next";
+import { getServerSession } from "next-auth";
+import { redirect } from "next/navigation";
+import Link from "next/link";
+import { LinkIcon, MessageSquare } from "lucide-react";
+import { authOptions } from "@/lib/auth/options";
+import { getSharedChatByToken } from "@/lib/chat/share-read";
+import { hasNavgurukulDomainAccess } from "@/lib/shared/navgurukul-domain";
+import { APP_NAME } from "@/lib/shared/brand";
+import LocalTime from "@/components/LocalTime";
+import ChatMarkdown from "@/components/ChatMarkdown";
+
+export const metadata: Metadata = {
+  title: `Shared chat · ${APP_NAME}`,
+  robots: { index: false, follow: false },
+  referrer: "no-referrer",
+};
+
+const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/;
+const UNAVAILABLE_MESSAGE = "This shared chat is not available.";
+
+function BrandLink() {
+  return (
+    <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-fg hover:text-fg/80 transition-colors">
+      <span className="rounded-lg bg-blue-600 p-1.5">
+        <MessageSquare className="h-4 w-4 text-white" aria-hidden="true" />
+      </span>
+      {APP_NAME}
+    </Link>
+  );
+}
+
+type SharedPageProps = {
+  params: Promise<{ token: string }>;
+};
+
+export default async function SharedChatPage({ params }: SharedPageProps) {
+  const { token } = await params;
+  if (!TOKEN_PATTERN.test(token)) {
+    return <Unavailable />;
+  }
+
+  const session = await getServerSession(authOptions);
+  if (!session) {
+    const callbackUrl = `/shared/${token}`;
+    redirect(`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+  }
+
+  if (!hasNavgurukulDomainAccess(session)) {
+    return <Unavailable />;
+  }
+
+  const sharedChat = await getSharedChatByToken(token);
+  if (!sharedChat) {
+    return <Unavailable />;
+  }
+
+  return (
+    <main className="min-h-screen bg-app text-fg">
+      <div className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-8 sm:px-6 md:px-8">
+        <header className="mb-8 border-b border-fg/10 pb-5">
+          <div className="mb-6 flex items-center justify-between gap-3">
+            <BrandLink />
+            <Link
+              href="/"
+              className="shrink-0 rounded-lg border border-fg/10 bg-fg/5 px-3 py-2 text-sm font-medium text-fg/80 transition-colors hover:bg-fg/10 hover:text-fg"
+            >
+              Open chatbot
+            </Link>
+          </div>
+          <p className="mb-2 text-xs font-medium text-fg/55">Shared chat, read only</p>
+          <h1 className="text-xl font-semibold text-fg sm:text-2xl">{sharedChat.title}</h1>
+        </header>
+
+        <section aria-label="Shared chat messages" className="space-y-6">
+          {sharedChat.messages.map((message, index) => {
+            const isUser = message.role === "user";
+            const role = isUser ? "User" : "Assistant";
+
+            return (
+              <article key={`${message.createdAt}-${index}`} className="space-y-2">
+                <div className={`flex w-full ${isUser ? "justify-end" : "justify-start"}`}>
+                  <div className={`flex min-w-0 max-w-[94%] flex-col sm:max-w-[86%] lg:max-w-[80%] ${isUser ? "items-end" : "items-start"}`}>
+                    <div className={`min-w-0 max-w-full rounded-2xl p-3.5 shadow-sm sm:p-4 ${isUser
+                      ? "rounded-tr-none border border-fg/10 bg-fg/10"
+                      : "rounded-tl-none border border-blue-500/10 bg-blue-600/10"
+                    }`}>
+                      <p className="mb-2 text-xs font-medium text-fg/55">{role}</p>
+                      <ChatMarkdown content={message.content} />
+                    </div>
+                    <LocalTime iso={message.createdAt} className="mt-1 px-1 text-xs text-fg/55" />
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+      </div>
+    </main>
+  );
+}
+
+function Unavailable() {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-app px-4 text-center text-fg">
+      <div className="mb-6 rounded-2xl bg-fg/5 p-4">
+        <LinkIcon className="h-8 w-8 text-fg/55" aria-hidden="true" />
+      </div>
+      <h1 className="text-xl font-semibold">{UNAVAILABLE_MESSAGE}</h1>
+      <p className="mt-2 max-w-sm text-sm text-fg/60">
+        The link may have been replaced with a new one, or the chat may have been deleted.
+      </p>
+      <Link
+        href="/"
+        className="mt-6 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-blue-500"
+      >
+        Go to {APP_NAME}
+      </Link>
+    </main>
+  );
+}
